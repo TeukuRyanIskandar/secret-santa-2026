@@ -111,7 +111,7 @@ test("full flow: wishlist, draw, numbers, privacy before the hunt", async () => 
     }
     // Nothing else in the snapshot carries a number.
     for (const p of v.people) {
-      assert.deepEqual(Object.keys(p).sort(), ["found", "hintCount", "id", "inDraw", "name"]);
+      assert.deepEqual(Object.keys(p).sort(), ["found", "hintCount", "id", "inDraw", "name", "rank"]);
       assert.equal(p.inDraw, true);
     }
     // Only my wishlist and my receiver's are visible (organizers also see everyone's in admin.links).
@@ -211,6 +211,33 @@ test("found: self without approval, organizer for anyone", async () => {
   assert.equal(undone.people.find((p) => p.id === aisyahId).found, false);
 });
 
+test("found ranking: finishing order, organizer can key in, re-marking keeps the rank", async () => {
+  const { as, tokens, clock } = await setupTeam();
+  for (const n of Object.keys(tokens)) await as(n)("saveHints", { hints: hints3(n) });
+  await as("Ryan")("draw");
+  const id = async (n) => (await as(n)("me")).me.id;
+  const [aisyah, daniel] = [await id("Aisyah"), await id("Daniel")];
+  const rank = (snap, pid) => snap.people.find((p) => p.id === pid).rank;
+
+  clock.set(HUNT);
+  await as("Daniel")("setFound", { found: true });
+  clock.set(new Date(Date.parse(HUNT) + 60_000).toISOString());
+  let snap = await as("Ryan")("setFound", { id: aisyah, found: true }); // organizer keys it in
+  assert.equal(rank(snap, daniel), 1);
+  assert.equal(rank(snap, aisyah), 2);
+  assert.ok(snap.people.filter((p) => !p.found).every((p) => p.rank === null));
+
+  // Marking again later doesn't move Daniel down.
+  clock.set(new Date(Date.parse(HUNT) + 120_000).toISOString());
+  snap = await as("Ryan")("setFound", { id: daniel, found: true });
+  assert.equal(rank(snap, daniel), 1);
+
+  // Undo frees the spot; the next finisher moves up.
+  snap = await as("Ryan")("setFound", { id: daniel, found: false });
+  assert.equal(rank(snap, daniel), null);
+  assert.equal(rank(snap, aisyah), 1);
+});
+
 test("removed actions are gone", async () => {
   const { as } = await setupTeam();
   const me = await as("Ryan")("me");
@@ -236,23 +263,25 @@ test("TV board: secret link, names and found only", async () => {
   await as("Aisyah")("saveHints", { hints: hints3("Aisyah") });
   let board = await tv(code);
   assert.deepEqual(board, {
-    people: [{ name: "Aisyah", found: false }, { name: "Daniel", found: false }],
+    people: [{ name: "Aisyah", found: false, rank: null }, { name: "Daniel", found: false, rank: null }],
     foundCount: 0, total: 2, huntStarted: false,
   });
 
-  // After the draw: people in the draw, sorted by name; no ids or numbers anywhere.
+  // After the draw: finishers first in order, then the rest by name; no ids or gift numbers anywhere.
   for (const n of Object.keys(tokens)) await as(n)("saveHints", { hints: hints3(n) });
   await as("Ryan")("draw");
-  await as("Mei Ling")("setFound", { found: true });
   clock.set(HUNT);
+  await as("Mei Ling")("setFound", { found: true });
   board = await tv(code);
-  const names = Object.keys(tokens).sort((a, b) => a.localeCompare(b));
-  assert.deepEqual(board.people.map((p) => p.name), names);
+  const rest = Object.keys(tokens).filter((n) => n !== "Mei Ling").sort((a, b) => a.localeCompare(b));
+  assert.deepEqual(board.people.map((p) => p.name), ["Mei Ling", ...rest]);
+  assert.deepEqual(board.people.map((p) => p.rank), [1, ...rest.map(() => null)]);
+  const names = Object.keys(tokens);
   assert.equal(board.foundCount, 1);
   assert.equal(board.total, names.length);
   assert.equal(board.huntStarted, true);
   assert.deepEqual(Object.keys(board).sort(), ["foundCount", "huntStarted", "people", "total"]);
-  for (const p of board.people) assert.deepEqual(Object.keys(p).sort(), ["found", "name"]);
+  for (const p of board.people) assert.deepEqual(Object.keys(p).sort(), ["found", "name", "rank"]);
   const json = JSON.stringify(board);
   const org = await as("Ryan")("me");
   for (const p of org.people) assert.ok(!json.includes(p.id), "TV board leaks an id");

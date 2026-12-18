@@ -127,6 +127,7 @@ body.tv .facts,body.tv .hello{display:none}
 .tv-people .nm{font-family:var(--display);font-size:clamp(24px,2.8vw,40px);line-height:1.15;overflow-wrap:anywhere}
 .tv-people .st{font-size:clamp(15px,1.6vw,22px);font-weight:700;color:var(--muted)}
 .tv-people li.found .st{color:var(--ok)}
+.rank{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ok)}
 
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .list li{display:flex;gap:10px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -243,7 +244,7 @@ body.tv .facts,body.tv .hello{display:none}
         <li>Your clues unlock here on Wed 23 Dec.</li>
         <li>Follow them and look for the gift labelled with your number.</li>
         <li>Leave other people's gifts where they are.</li>
-        <li>Found yours? Tap "I found my gift", then help anyone still searching. Dinner waits for the last gift.</li>
+        <li>Found yours? Tap "I found my gift" or tell an organizer, then help anyone still searching. Dinner waits for the last gift.</li>
       </ol>
     </div>
   </section>
@@ -295,7 +296,7 @@ body.tv .facts,body.tv .hello{display:none}
     </div>
     <div class="card">
       <div><span class="eyebrow">Step 4 · Wed 23 Dec</span><h2>Hunt board on the TV</h2></div>
-      <p class="muted">Open the TV link on the office screen to show who has found their gift. It shows names and found status only, no numbers. Anyone with the link can see it, so turn it off after the event.</p>
+      <p class="muted">Open the TV link on the office screen to show who has found their gift. It shows names, found status and finishing order only, no gift numbers. Anyone with the link can see it, so turn it off after the event.</p>
       <div id="tv-link" class="view"></div>
     </div>
   </section>
@@ -561,16 +562,20 @@ body.tv .facts,body.tv .hello{display:none}
 
     const ul = $("#people"); ul.replaceChildren();
     if (!list.length) ul.append(h("li", { class: "empty card", style: "grid-column:1/-1" }, h("h3", {}, "No one's in yet"), h("p", {}, "People appear here once they save their wishlist.")));
-    const sorted = [...list].sort((a, b) => (a.id === meId ? -1 : b.id === meId ? 1 : a.name.localeCompare(b.name)));
+    // Finishers in finishing order, then those still looking (you first, then by name).
+    const sorted = [...list].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
+      || (a.id === meId ? -1 : b.id === meId ? 1 : a.name.localeCompare(b.name)));
     for (const p of sorted) {
       const acts = h("div", { class: "acts" });
-      if (p.id === meId && !p.found && huntStarted() && p.inDraw) acts.append(h("button", { class: "btn small", type: "button", onclick: () => act("setFound", { found: true }) }, "I found my gift"));
+      const canMark = !p.found && huntStarted() && p.inDraw;
+      if (canMark && p.id === meId) acts.append(h("button", { class: "btn small", type: "button", onclick: () => act("setFound", { found: true }) }, "I found my gift"));
+      else if (canMark && admin) acts.append(h("button", { class: "btn small", type: "button", onclick: () => act("setFound", { id: p.id, found: true }) }, "Mark found"));
       if (p.found && (p.id === meId || admin)) acts.append(h("button", { class: "btn small ghost", type: "button", onclick: () => act("setFound", { id: p.id, found: false }) }, "Undo"));
       ul.append(h("li", { class: "person" + (p.id === meId ? " me" : "") + (p.found ? " found" : "") },
         avatar(p.id, p.name),
         h("div", { class: "info" },
           h("span", { class: "nm" }, p.id === meId ? p.name + " (you)" : p.name),
-          h("span", { class: "status" + (p.found ? " ok" : "") }, p.found ? "Found it" : "Still looking"),
+          h("span", { class: "status" + (p.found ? " ok" : "") }, p.found ? (p.rank ? h("span", { class: "rank" }, `#${p.rank} `) : "", "Found it") : "Still looking"),
           acts.childElementCount ? acts : null)));
     }
   }
@@ -726,7 +731,7 @@ body.tv .facts,body.tv .hello{display:none}
       : `Dinner waits for the last ${total - found}.`;
     const ul = $("#tv-people");
     ul.replaceChildren(...(people.length ? people.map((p) =>
-      h("li", { class: p.found ? "found" : "" }, h("span", { class: "nm" }, p.name), h("span", { class: "st" }, p.found ? "Found it" : "Still looking")))
+      h("li", { class: p.found ? "found" : "" }, h("span", { class: "nm" }, p.name), h("span", { class: "st" }, p.found ? (p.rank ? `#${p.rank} · Found it` : "Found it") : "Still looking")))
       : [h("li", { style: "grid-column:1/-1" }, h("span", { class: "st" }, "No one's in yet."))]));
     setStatus($("#tv-status"), `Updated ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Refreshes every 10 seconds.`);
   }
