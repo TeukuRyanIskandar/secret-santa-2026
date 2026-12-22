@@ -667,7 +667,7 @@ body.tv .facts,body.tv .hello{display:none}
     // gift readiness, by number. Names, clues and spots appear only if the server sends them (from hunt start).
     $("#hide-intro").textContent = huntStarted()
       ? "It's hunt day, so names, clues and exact spots are unlocked. They stay covered until you tap Show."
-      : "Each Santa writes clues and the exact spot. Before hunt day you only see gift numbers, so nothing is spoiled. Names, clues and spots unlock here on Wed 23 Dec.";
+      : "Each Santa writes clues and the exact spot. Tap Show to see them by gift number. Names unlock here on Wed 23 Dec, and your own gift stays hidden until then.";
     const hl = $("#hide-list"); hl.replaceChildren();
     const gifts = [...(A.gifts || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
     const readyN = gifts.filter((g) => g.hasClues && g.hasSpot).length;
@@ -679,7 +679,7 @@ body.tv .facts,body.tv .hello{display:none}
       const shown = ui.shownGifts.has(key);
       hl.append(h("li", {},
         h("span", { class: "numtag" }, "#" + g.number),
-        h("span", { class: "nm" }, hasName ? g.receiverName : `Gift #${g.number}`),
+        h("span", { class: "nm" }, hasName ? g.receiverName : g.number === D.me.number ? "Your gift (hidden till hunt day)" : `Gift #${g.number}`),
         h("span", { class: "chip " + (g.hasClues ? "ok" : "warn") }, g.hasClues ? "Clues ✓" : "Clues ✗"),
         h("span", { class: "chip " + (g.hasSpot ? "ok" : "warn") }, g.hasSpot ? "Spot ✓" : "Spot ✗"),
         hasDetails ? h("button", { class: "btn small ghost", type: "button", onclick: () => { shown ? ui.shownGifts.delete(key) : ui.shownGifts.add(key); render(); } }, shown ? "Cover" : "Show") : null,

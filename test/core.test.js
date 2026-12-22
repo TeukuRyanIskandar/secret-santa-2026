@@ -130,7 +130,10 @@ test("full flow: wishlist, draw, numbers, privacy before the hunt", async () => 
   // Organizers can read every wishlist by name, to keep wishes safe and friendly.
   for (const n of everyone) assert.deepEqual(org.links.find((l) => l.id === views[n].me.id).hints, hints3(n));
   assert.deepEqual(org.gifts.map((g) => g.number), range, "sorted by number");
-  for (const g of org.gifts) assert.deepEqual(Object.keys(g).sort(), ["hasClues", "hasSpot", "number"]);
+  for (const g of org.gifts) {
+    const keys = g.number === views.Ryan.me.number ? ["hasClues", "hasSpot", "number"] : ["clues", "hasClues", "hasSpot", "number", "spot"];
+    assert.deepEqual(Object.keys(g).sort(), keys);
+  }
   const giftsJson = JSON.stringify(org.gifts);
   for (const n of everyone) {
     assert.ok(!giftsJson.includes(views[n].me.id), "organizer gifts leak an id");
@@ -157,11 +160,21 @@ test("hiding, clues unlock on hunt day, organizers see names only from hunt star
   const r = receiverOf("Daniel");
   const num = views.Daniel.myDraw.receiverNumber;
 
-  // Before the hunt: organizer sees readiness, not the text; receiver sees nothing.
+  // Before the hunt: organizer sees clues and spot by number (no name), except for their own gift.
   let org = await as("Ryan")("me");
-  assert.deepEqual(org.admin.gifts.find((g) => g.number === num), { number: num, hasClues: true, hasSpot: true });
-  assert.ok(!JSON.stringify(org.admin).includes("printer"));
-  assert.ok(!JSON.stringify(org.admin).includes("paper"));
+  const preHunt = org.admin.gifts.find((g) => g.number === num);
+  if (r === "Ryan") {
+    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true }, "organizer's own gift stays hidden");
+    assert.ok(!JSON.stringify(org.admin).includes("printer"));
+  } else {
+    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true, clues: "Where paper lives", spot: "Behind the printer" });
+  }
+  // A second organizer who is Daniel's receiver must not see their own gift's spot.
+  await as("Ryan")("setAdmin", { id: views[r].me.id, isAdmin: true });
+  const rView = await as(r)("me");
+  assert.deepEqual(rView.admin.gifts.find((g) => g.number === num), { number: num, hasClues: true, hasSpot: true });
+  assert.ok(!JSON.stringify(rView).includes("printer"), "receiver-organizer sees their own gift's spot");
+  if (r !== "Ryan") await as("Ryan")("setAdmin", { id: views[r].me.id, isAdmin: false });
   clock.set("2026-12-22T23:59:59+08:00");
   const early = await as(r)("me");
   assert.equal(early.state.huntStarted, false);
@@ -169,7 +182,8 @@ test("hiding, clues unlock on hunt day, organizers see names only from hunt star
   assert.ok(!JSON.stringify(early).includes("paper"), "clues leak before the hunt");
   for (const n of everyone) {
     if (n === "Daniel") continue;
-    assert.ok(!JSON.stringify(await as(n)("me")).includes("printer"), `${n} sees the hiding spot`);
+    // Outside the organizer section (checked above), nobody else sees the spot before the hunt.
+    assert.ok(!JSON.stringify({ ...(await as(n)("me")), admin: undefined }).includes("printer"), `${n} sees the hiding spot`);
   }
 
   // Hunt starts.
