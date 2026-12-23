@@ -99,35 +99,84 @@ button.chip{cursor:pointer;font-family:inherit}
 .chip.warn{background:var(--berry-soft);color:var(--berry)}
 
 .progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.progress>i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
-.big{font-family:var(--display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
-.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.person{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.progress>i{display:block;height:100%;background:var(--ok);border-radius:99px;transform:translateX(-100%);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.big{font-family:var(--display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+
+/* Hunt day: gift tag card, progress strip, people rows */
+.gift{padding:24px;gap:20px}
+.gift-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.gift-top>div{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.tag{flex:none;min-width:168px;padding:16px 26px 18px 58px;color:#A3313C;
+  background:radial-gradient(circle at 30px 50%,var(--pine) 0 7px,#B08835 7.5px 10px,#F3EDDD 10.5px);
+  clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 74%,0 26%);
+  font-family:var(--display);font-style:italic;font-size:64px;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.clues{font-size:19px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.clues b{display:block;font-size:14px;color:var(--pine-muted);margin-bottom:4px}
+.btn.wide{width:100%;padding:15px 20px;font-size:17px}
+.btn:active{transform:translateY(1px)}
+.gift .btn.ghost{color:var(--pine-ink);border-color:rgba(255,255,255,.35)}
+.gift .status{color:var(--pine-ink)}
+.gift .status:empty{display:none}
+.strip{display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.people-h{font-size:22px;margin-top:6px}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.person{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
 .person.me{border-color:var(--gold)}
-.person .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.person .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.person .acts{display:flex;flex-wrap:wrap;gap:6px}
-.person.found{border-color:var(--ok);background:var(--ok-soft)}
+.person.found{background:var(--ok-soft)}
+.person .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
 .person .avatar{width:32px;height:32px;font-size:12px}
-.mynum{font-family:var(--display);font-style:italic;color:var(--gold);font-size:clamp(40px,9vw,60px);line-height:1;font-variant-numeric:tabular-nums}
-.cluebox{padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);white-space:pre-wrap;overflow-wrap:anywhere}
+.place{flex:none;min-width:42px;font-family:var(--display);font-size:20px;color:var(--ok);font-variant-numeric:tabular-nums}
+.rules summary{cursor:pointer;font-family:var(--display);font-size:20px}
+.rules[open] summary{margin-bottom:12px}
 .numtag{flex:none;min-width:40px;font-family:var(--display);font-style:italic;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .spot{white-space:pre-wrap}
 
-/* TV mode: read-only hunt board for a big screen */
-body.tv .wrap{max-width:1500px}
-body.tv .facts,body.tv .hello{display:none}
-.tv-big{font-family:var(--display);font-size:clamp(64px,10vw,140px);line-height:1;font-variant-numeric:tabular-nums}
-.tv-of{font-size:clamp(20px,2.6vw,34px);color:var(--muted)}
-.tv-dinner{font-size:clamp(18px,2.2vw,30px);font-weight:700}
-.tv-progress{height:18px}
-.tv-people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.tv-people li{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border:2px solid var(--line);border-radius:16px;background:var(--surface);min-width:0}
-.tv-people li.found{border-color:var(--ok);background:var(--ok-soft)}
-.tv-people .nm{font-family:var(--display);font-size:clamp(24px,2.8vw,40px);line-height:1.15;overflow-wrap:anywhere}
-.tv-people .st{font-size:clamp(15px,1.6vw,22px);font-weight:700;color:var(--muted)}
-.tv-people li.found .st{color:var(--ok)}
-.rank{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ok)}
+/* TV mode: one dark, read-only screen. From 900px wide nothing scrolls; fitTv() scales the names to fit. */
+body.tv{color-scheme:dark;--bg:#10291E;--surface:#1A3B2C;--ink:#F3EDDD;--muted:#B9C4B4;--line:#2F5241;--gold:#D8B467;--gold-soft:#2F2915;--ok:#D8B467;--berry:#F0A0A4}
+body.tv .band{display:none}
+body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
+.tv-grid{display:grid;gap:32px}
+.tv-side{display:flex;flex-direction:column;gap:clamp(12px,2vh,24px);min-width:0}
+.tv-title{font-size:clamp(26px,2.4vw,48px)}
+.tv-title em{color:var(--gold)}
+.tv-big{font-family:var(--display);font-size:clamp(110px,17vw,340px);line-height:.95;font-variant-numeric:tabular-nums;margin-top:auto}
+.tv-of{font-size:clamp(20px,2vw,40px);color:var(--muted)}
+.tv-dinner{font-size:clamp(20px,1.9vw,38px);line-height:1.3;font-weight:700;margin-bottom:auto}
+.tv-progress{height:14px}
+.tv-main{--s:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--s)*28px);font-size:calc(var(--s)*clamp(18px,1.7vw,34px))}
+.tv-main ol,.tv-main ul{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
+.tv-main .nm{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.tv-top{grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr))}
+.tv-top li{display:flex;flex-direction:column;gap:.2em;padding:.8em 1em;border-radius:14px;background:var(--gold);color:#1E1A10;min-width:0}
+.tv-top .place{color:inherit;font-size:1.9em;line-height:1.1}
+.tv-top .nm{font-size:1.25em;font-weight:700}
+.tv-rest{grid-template-columns:repeat(auto-fill,minmax(min(100%,11em),1fr))}
+.tv-rest li{display:flex;align-items:baseline;gap:.6em;padding:.5em .8em;border-radius:14px;background:var(--surface);font-weight:700;min-width:0}
+.tv-rest .place{font-size:1.15em;min-width:2.2em}
+.tv-look h2{font-size:1.2em;color:var(--muted);margin-bottom:.5em}
+.tv-look ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5em),1fr));gap:.35em 1.2em}
+.tv-over{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:6vw;text-align:center;overflow:hidden;background:var(--bg)}
+.tv-over.banner{inset:auto 0 0;padding:4vh 6vw;background:#A3313C;color:#FFF8EC}
+.tv-over strong{position:relative;z-index:1;font-family:var(--display);font-weight:500;font-size:clamp(40px,6.4vw,130px);line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
+.tv-over span{font-size:clamp(20px,2.4vw,48px);font-weight:700}
+.tv-over.finale strong{font-size:clamp(48px,9vw,190px)}
+.tv-over.finale em{color:var(--gold)}
+.confetti{position:absolute;top:-6vh;width:1.1vw;height:2vw;border-radius:2px;opacity:0}
+@media (min-width:900px){
+  body.tv{height:100dvh;overflow:hidden;padding:0}
+  body.tv main.wrap{height:100dvh}
+  body.tv #v-tv,body.tv #tv-board{flex:1;min-height:0}
+  .tv-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,4vw,90px)}
+  .tv-main{overflow:hidden}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tv-main .new{animation:pop .8s cubic-bezier(.16,1,.3,1)}
+  .tv-over.banner{animation:rise .6s cubic-bezier(.16,1,.3,1)}
+  .confetti{animation:fall var(--t) var(--d) linear 3}
+}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@keyframes rise{from{transform:translateY(100%)}}
+@keyframes fall{0%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateY(112vh) rotate(var(--r))}}
 
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .list li{display:flex;gap:10px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
@@ -229,24 +278,23 @@ body.tv .facts,body.tv .hello{display:none}
   <!-- HUNT -->
   <section class="view" id="v-hunt" hidden>
     <div id="my-clues" class="view"></div>
-    <div class="card">
-      <span class="eyebrow">On the day · Wed 23 Dec</span>
-      <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div class="strip">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
         <div><span class="big" id="found-count">0</span> <span class="muted" id="found-of">of 0 gifts found</span></div>
         <span class="status" id="dinner-line"></span>
       </div>
-      <div class="progress" aria-hidden="true"><i id="found-bar" style="width:0%"></i></div>
+      <div class="progress" aria-hidden="true"><i id="found-bar"></i></div>
     </div>
-    <ul class="people" id="people"></ul>
-    <div class="card">
-      <h3>House rules</h3>
+    <div id="people" class="view"></div>
+    <details class="card rules" id="rules" open style="display:block">
+      <summary>House rules</summary>
       <ol class="steps muted">
         <li>Your clues unlock here on Wed 23 Dec.</li>
         <li>Follow them and look for the gift labelled with your number.</li>
         <li>Leave other people's gifts where they are.</li>
         <li>Found yours? Tap "I found my gift" or tell an organizer, then help anyone still searching. Dinner waits for the last gift.</li>
       </ol>
-    </div>
+    </details>
   </section>
 
   <!-- TV BOARD (/?tv=CODE) -->
@@ -258,15 +306,18 @@ body.tv .facts,body.tv .hello{display:none}
       </div>
     </div>
     <div class="view" id="tv-board" hidden>
-      <div class="card">
-        <div class="row" style="justify-content:space-between;align-items:flex-end">
-          <div><span class="tv-big" id="tv-count">0</span> <span class="tv-of" id="tv-of">of 0 gifts found</span></div>
-          <span class="tv-dinner" id="tv-dinner"></span>
+      <div class="tv-grid">
+        <div class="tv-side">
+          <h1 class="tv-title">Secret <em>Santa</em></h1>
+          <span class="tv-big" id="tv-count">0</span>
+          <span class="tv-of" id="tv-of">of 0 gifts found</span>
+          <div class="progress tv-progress" aria-hidden="true"><i id="tv-bar"></i></div>
+          <p class="tv-dinner" id="tv-dinner"></p>
         </div>
-        <div class="progress tv-progress" aria-hidden="true"><i id="tv-bar" style="width:0%"></i></div>
+        <div class="tv-main" id="tv-people"></div>
       </div>
-      <ul class="tv-people" id="tv-people"></ul>
     </div>
+    <div id="tv-over" role="status"></div>
     <p class="status" id="tv-status"></p>
   </section>
 
@@ -359,6 +410,8 @@ body.tv .facts,body.tv .hello{display:none}
   function notice(text, err) { const n = $("#notice"); n.textContent = text || ""; n.className = "notice" + (err ? " err" : ""); n.hidden = !text; }
   function setStatus(el, text, kind) { el.textContent = text; el.className = "status" + (kind ? " " + kind : ""); }
   const daysUntil = (d) => Math.ceil((d - new Date()) / 86400000);
+  const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const setBar = (el, done, total) => { el.style.transform = `translateX(${total ? done / total * 100 - 100 : -100}%)`; };
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const participants = () => (D ? D.people.filter((p) => p.hintCount > 0) : []);
   const huntList = () => {
@@ -534,50 +587,60 @@ body.tv .facts,body.tv .hello{display:none}
     if (focusId) document.getElementById(focusId).focus();
   }
 
+  let rulesFolded = false;
   function renderHunt() {
-    // Top card: my number and my clues.
-    const mc = $("#my-clues"); mc.replaceChildren();
-    const mine = myNumber();
-    const card = h("div", { class: "card feature" }, h("span", { class: "eyebrow", style: "color:var(--gold)" }, "Your gift"));
+    const meId = D.me.id, admin = D.me.isAdmin, started = huntStarted();
+    const list = huntList();
+    const mark = (args, label, cls, st) => h("button", { class: "btn " + cls, type: "button", onclick: () => act("setFound", args, st) }, label);
+
+    // Top card: my gift tag, my clues, and the one button I need.
+    const mine = myNumber(), self = person(meId);
+    const card = h("div", { class: "card feature gift" });
     if (mine == null) {
-      card.append(h("p", {}, D.state.drawnAt
+      card.append(h("h2", {}, "Your gift"), h("p", {}, D.state.drawnAt
         ? "You're not in the current draw, so there's no gift labelled for you yet. Ask an organizer."
         : "You'll get your number when names are drawn on Mon 23 Nov."));
     } else {
-      card.append(h("div", {}, h("span", { class: "mynum" }, `You are #${mine}`)),
-        h("p", { class: "muted" }, `Look for the gift labelled #${mine}.`));
-      if (!huntStarted()) card.append(h("p", {}, "Your clues unlock on Wed 23 Dec."));
-      else if (D.myClues && D.myClues.clues) card.append(h("p", { class: "muted" }, "Your Santa's clues:"), h("div", { class: "cluebox" }, D.myClues.clues));
-      else card.append(h("p", {}, "Your Santa didn't leave clues. Ask an organizer."));
+      const found = !!(self && self.found);
+      card.append(h("div", { class: "gift-top" },
+        h("div", { class: "tag", style: "flex:none" }, `#${mine}`),
+        h("div", {}, h("h2", {}, found ? "You found it!" : "Your gift"),
+          h("p", { class: "muted" }, !found ? `Look for the gift labelled #${mine}.`
+            : self.rank ? `You finished ${ordinal(self.rank)}. Now help anyone still looking.` : "Now help anyone still looking."))));
+      const st = h("span", { class: "status", role: "status" });
+      if (found) card.append(h("div", { class: "row" }, mark({ found: false }, "Undo", "small ghost", st), st));
+      else if (!started) card.append(h("p", {}, "Your clues unlock on Wed 23 Dec."));
+      else {
+        card.append(D.myClues && D.myClues.clues
+          ? h("div", { class: "clues" }, h("b", {}, "Your Santa's clues"), D.myClues.clues)
+          : h("div", { class: "clues" }, "Your Santa didn't leave clues. Ask an organizer."));
+        if (self && self.inDraw) card.append(mark({ found: true }, "I found my gift", "gold wide", st), st);
+      }
     }
-    mc.append(card);
+    $("#my-clues").replaceChildren(card);
 
-    const list = huntList();
-    const meId = D.me.id, admin = D.me.isAdmin;
     const foundN = list.filter((p) => p.found).length;
     $("#found-count").textContent = foundN;
     $("#found-of").textContent = `of ${list.length} gifts found`;
-    $("#found-bar").style.width = list.length ? (foundN / list.length * 100) + "%" : "0%";
+    setBar($("#found-bar"), foundN, list.length);
     $("#dinner-line").textContent = !list.length ? "" : foundN === list.length ? "Everyone's found their gift. Dinner time!" : `Dinner waits for the last ${list.length - foundN}.`;
 
-    const ul = $("#people"); ul.replaceChildren();
-    if (!list.length) ul.append(h("li", { class: "empty card", style: "grid-column:1/-1" }, h("h3", {}, "No one's in yet"), h("p", {}, "People appear here once they save their wishlist.")));
     // Finishers in finishing order, then those still looking (you first, then by name).
     const sorted = [...list].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
       || (a.id === meId ? -1 : b.id === meId ? 1 : a.name.localeCompare(b.name)));
-    for (const p of sorted) {
-      const acts = h("div", { class: "acts" });
-      const canMark = !p.found && huntStarted() && p.inDraw;
-      if (canMark && p.id === meId) acts.append(h("button", { class: "btn small", type: "button", onclick: () => act("setFound", { found: true }) }, "I found my gift"));
-      else if (canMark && admin) acts.append(h("button", { class: "btn small", type: "button", onclick: () => act("setFound", { id: p.id, found: true }) }, "Mark found"));
-      if (p.found && (p.id === meId || admin)) acts.append(h("button", { class: "btn small ghost", type: "button", onclick: () => act("setFound", { id: p.id, found: false }) }, "Undo"));
-      ul.append(h("li", { class: "person" + (p.id === meId ? " me" : "") + (p.found ? " found" : "") },
-        avatar(p.id, p.name),
-        h("div", { class: "info" },
-          h("span", { class: "nm" }, p.id === meId ? p.name + " (you)" : p.name),
-          h("span", { class: "status" + (p.found ? " ok" : "") }, p.found ? (p.rank ? h("span", { class: "rank" }, `#${p.rank} `) : "", "Found it") : "Still looking"),
-          acts.childElementCount ? acts : null)));
-    }
+    const row = (p) => h("li", { class: "person" + (p.id === meId ? " me" : "") + (p.found ? " found" : "") },
+      p.found && p.rank ? h("span", { class: "place" }, ordinal(p.rank)) : null,
+      avatar(p.id, p.name),
+      h("span", { class: "nm" }, p.id === meId ? p.name + " (you)" : p.name),
+      !admin || p.id === meId ? null
+        : p.found ? mark({ id: p.id, found: false }, "Undo", "small ghost")
+        : started && p.inDraw ? mark({ id: p.id, found: true }, "Mark found", "small ghost") : null);
+    const group = (title, ps) => ps.length ? [h("h2", { class: "people-h" }, title), h("ul", { class: "people" }, ...ps.map(row))] : [];
+    $("#people").replaceChildren(...(list.length
+      ? [...group("Found", sorted.filter((p) => p.found)), ...group(started ? "Still looking" : "Taking part", sorted.filter((p) => !p.found))]
+      : [h("div", { class: "empty card" }, h("h3", {}, "No one's in yet"), h("p", {}, "People appear here once they save their wishlist."))]));
+
+    if (started && !rulesFolded) { rulesFolded = true; $("#rules").open = false; } // fold once, then leave it to the reader
   }
 
   function renderOrganizer() {
@@ -708,11 +771,43 @@ body.tv .facts,body.tv .hello{display:none}
 
   // ---------- TV board ----------
   let tvData = null, tvBusy = false;
+  let tvFound = null;      // names found as of the last update; null until the first one, so a reload doesn't replay
+  let tvQueue = [];        // finds waiting for their banner
+  let tvTimer = null;      // set while a banner or the finale is on screen
+  let tvFinaleDone = false; // finale already shown for this "everyone found" state
+  function clearOver() { clearTimeout(tvTimer); tvTimer = null; $("#tv-over").replaceChildren(); }
+  function showOver(el, ms) {
+    $("#tv-over").replaceChildren(el);
+    tvTimer = setTimeout(() => { clearOver(); nextOver(); }, ms);
+  }
+  /** One banner at a time; the finale waits for the last banner, then gives way to the final board. */
+  function nextOver() {
+    if (tvTimer) return;
+    const p = tvQueue.shift();
+    if (p) return showOver(h("div", { class: "tv-over banner" }, h("strong", {}, `${p.name} found it!`),
+      p.rank ? h("span", {}, `${ordinal(p.rank)} to finish`) : null), 6000);
+    const d = tvData;
+    if (tvFinaleDone || !d || !d.huntStarted || !d.total || d.foundCount < d.total) return;
+    tvFinaleDone = true;
+    const colors = ["#D8B467", "#A3313C", "#F3EDDD", "#5E9C78"];
+    const bits = Array.from({ length: 48 }, (_, i) => h("i", { class: "confetti", "aria-hidden": "true",
+      style: `left:${Math.random() * 100}%;background:${colors[i % 4]};--t:${5 + Math.random() * 4}s;--d:${Math.random() * 4}s;--r:${Math.random() * 1080 - 540}deg` }));
+    showOver(h("div", { class: "tv-over finale" }, ...bits,
+      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Dinner time!"))), 45000);
+  }
+  /** Largest text scale at which every name fits without scrolling. */
+  function fitTv() {
+    const el = $("#tv-people");
+    let s = 1.3;
+    do { el.style.setProperty("--s", s.toFixed(2)); s -= 0.05; }
+    while (s >= 0.3 && innerWidth >= 900 && el.scrollHeight > el.clientHeight + 1);
+  }
   function tvError(title, text) {
     $("#tv-error-title").textContent = title;
     $("#tv-error-text").textContent = text;
     $("#tv-error").hidden = false;
     $("#tv-board").hidden = true;
+    tvQueue = []; tvFound = null; clearOver();
     setStatus($("#tv-status"), "");
   }
   function renderTv() {
@@ -724,15 +819,28 @@ body.tv .facts,body.tv .hello{display:none}
     $("#tv-board").hidden = false;
     $("#tv-count").textContent = found;
     $("#tv-of").textContent = `of ${total} gifts found`;
-    $("#tv-bar").style.width = total ? (found / total * 100) + "%" : "0%";
+    setBar($("#tv-bar"), found, total);
     $("#tv-dinner").textContent = !total ? ""
       : !d.huntStarted ? "The hunt starts Wed 23 Dec."
       : found >= total ? "Everyone's found their gift. Dinner time!"
       : `Dinner waits for the last ${total - found}.`;
-    const ul = $("#tv-people");
-    ul.replaceChildren(...(people.length ? people.map((p) =>
-      h("li", { class: p.found ? "found" : "" }, h("span", { class: "nm" }, p.name), h("span", { class: "st" }, p.found ? (p.rank ? `#${p.rank} · Found it` : "Found it") : "Still looking")))
-      : [h("li", { style: "grid-column:1/-1" }, h("span", { class: "st" }, "No one's in yet."))]));
+    const done = people.filter((p) => p.found), looking = people.filter((p) => !p.found);
+    const names = new Set(done.map((p) => p.name));
+    const fresh = tvFound ? done.filter((p) => !tvFound.has(p.name)) : [];
+    tvFound = names;
+    const item = (p) => h("li", { class: fresh.includes(p) ? "new" : "" },
+      p.rank ? h("span", { class: "place" }, ordinal(p.rank)) : null, h("span", { class: "nm" }, p.name));
+    $("#tv-people").replaceChildren(...[
+      done.length ? h("ol", { class: "tv-top" }, ...done.slice(0, 3).map(item)) : null,
+      done.length > 3 ? h("ol", { class: "tv-rest" }, ...done.slice(3).map(item)) : null,
+      looking.length ? h("div", { class: "tv-look" }, h("h2", {}, d.huntStarted ? "Still looking" : "Taking part"), h("ul", {}, ...looking.map(item))) : null,
+      people.length ? null : h("p", { class: "muted" }, "No one's in yet."),
+    ].filter(Boolean));
+    fitTv();
+    // Undone finds lose their banner, and an undo takes the finale down.
+    tvQueue = [...tvQueue.filter((p) => names.has(p.name)), ...fresh];
+    if (found < total) { tvFinaleDone = false; if ($("#tv-over .finale")) clearOver(); }
+    nextOver();
     setStatus($("#tv-status"), `Updated ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Refreshes every 10 seconds.`);
   }
   async function tvLoad() {
@@ -758,6 +866,8 @@ body.tv .facts,body.tv .hello{display:none}
     $("#v-tv").hidden = false;
     tvLoad();
     setInterval(tvLoad, 10000);
+    addEventListener("resize", fitTv);
+    if (document.fonts) document.fonts.addEventListener("loadingdone", fitTv); // web fonts change the text size
     document.addEventListener("visibilitychange", () => { if (!document.hidden) tvLoad(); });
   }
 
