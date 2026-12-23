@@ -14,10 +14,10 @@ organizer adds everyone's name and sends each person a private link.
 - **Late joiners**: after the draw, an organizer adds the name and taps **Give number**. They get
   the next number, have no Santa task, and organizers write their clues and spot under Gift
   readiness. A redraw drops them unless they have saved a wishlist.
-- **TV screens**: `/?tv=CODE` follows the evening: welcome, painting (30-minute countdown), the
-  read-only hunt board (15-minute countdown; names and found only), Best Dressed, then Merry
-  Christmas and dinner. The yellow button or Enter starts a countdown or moves on; Home goes back.
-  Countdowns are kept in that browser. `/?tv=CODE#board` is the board alone.
+- **TV screens**: `/?tv=CODE` follows the evening: welcome, paint and hunt on one screen (painting
+  steps, ornament ideas and the live, read-only hunt board; names and found only), Best Dressed, then
+  Merry Christmas and dinner. There are no timers: whoever finishes painting goes straight to their
+  gift. The yellow button or Enter moves on; Home goes back. `/?tv=CODE#board` is the board alone.
 - **Organizer**: add people and copy links, join link, TV link, draw, gift readiness by number.
 
 ## How it fits together
@@ -25,7 +25,6 @@ organizer adds everyone's name and sends each person a private link.
 ```
 public/index.html   the app and the hunt board (static)
 public/welcome.html TV screens for the evening; shows the board in a frame
-public/tv/countdown.js the paint and hunt countdowns
 api/rpc.js          Vercel function: POST /api/rpc {token, action, ...}
 lib/core.js         all rules and privacy checks
 lib/store-*.js      Supabase store (production) and in-memory store (dev/tests)

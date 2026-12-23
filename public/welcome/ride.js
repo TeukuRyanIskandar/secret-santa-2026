@@ -232,9 +232,9 @@
       }
       ctx.globalAlpha=1;
     }
-    // Only refresh the snowy strip on the second screen. The village stays still.
+    // Only refresh the snowy strip on the closing screens. The village stays still.
     const roadTop=780, strip=layer(W,H-roadTop), miniature=.143;
-    const light=document.getElementById('light'), board=document.getElementById('board');
+    const board=document.getElementById('board');
     // Prepare the small artwork once, so the long-running loop stays inexpensive.
     function shrink(src,size){
       const small=layer(size,size);
@@ -264,7 +264,7 @@
           0,4*sin(journey*8),lean,x/(radius*miniature),radius,tinyCar,tinyWheels);
         ctx.restore();
       }
-      if(!reduced.matches && light.hidden)frame=requestAnimationFrame(smallDrive);
+      if(!reduced.matches)frame=requestAnimationFrame(smallDrive);
     }
     function startGuide(){
       paint(elapsed,1);
@@ -304,7 +304,6 @@
       intro.classList.add('leaving');
     };
     new MutationObserver(resume).observe(intro,{attributes:true,attributeFilter:['hidden']});
-    new MutationObserver(resume).observe(light,{attributes:true,attributeFilter:['hidden']});
     new MutationObserver(resume).observe(board,{attributes:true,attributeFilter:['hidden']});
     document.addEventListener('visibilitychange',resume);
     reduced.addEventListener('change',resume);
