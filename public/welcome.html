@@ -6,6 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Nexstream Christmas 2026 • Paint &amp; Hunt</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800&display=swap">
 <style>
 @font-face{font-family:DMSans;font-weight:400;font-style:normal;src:url(/welcome/dm-sans-400.ttf) format("truetype")}
 @font-face{font-family:DMSans;font-weight:700;font-style:normal;src:url(/welcome/dm-sans-700.ttf) format("truetype")}
@@ -189,7 +191,7 @@ strong{color:var(--pine)}
 
 [hidden]{display:none!important}
 #full{z-index:6}
-#home{display:flex;gap:1cqw;align-items:center;letter-spacing:inherit;text-transform:inherit}
+.prev{display:flex;gap:1cqw;align-items:center;letter-spacing:inherit;text-transform:inherit}
 .stage:has(#intro:not([hidden])):before,.stage:has(#intro:not([hidden])):after{display:none}
 .stage:has(#intro:not([hidden])) #full{bottom:1.35cqw;right:1.65cqw;color:#162e69;background:#fffefaab}
 .stage:has(#intro:not([hidden])) #full:hover{background:#fff}
@@ -224,9 +226,9 @@ body,.stage{background:#102558}
 .stage>.snow svg{color:white!important}
 .stage:has(#guide:not([hidden]))>.snow{z-index:0;opacity:.67}
 #guide{position:absolute;inset:0;color:#fff;z-index:1}
-#guide header{left:5.1cqw;top:3.1cqw;color:#fff;letter-spacing:.15cqw;font-size:1.26cqw}
-#home svg{width:2.3cqw;height:2.3cqw;background:#1439828c;padding:.35cqw;border-radius:50%;color:#fff8db}
-#home:hover svg{color:#173372;background:#ffdf58}
+:is(#guide,.scene) header{left:5.1cqw;top:3.1cqw;color:#fff;letter-spacing:.15cqw;font-size:1.26cqw}
+.prev svg{width:2.3cqw;height:2.3cqw;background:#1439828c;padding:.35cqw;border-radius:50%;color:#fff8db}
+.prev:hover svg{color:#173372;background:#ffdf58}
 #guide .copy{left:5.15cqw;top:8cqw;width:45cqw;text-shadow:0 .09cqw .23cqw #11367c59}
 #guide h1,#guide h2{margin:0 0 1.2cqw}
 #guide h1 svg,#guide h2 svg{height:4.74cqw;width:auto}
@@ -259,6 +261,7 @@ button:focus-visible{outline-color:#ffec82}
  #intro.leaving{pointer-events:none;animation:departCopy .62s ease-in both}
  #guide:not([hidden]) .copy,#guide:not([hidden]) header{animation:arrive .55s cubic-bezier(.2,.82,.3,1) both}
  #guide:not([hidden]) .gallery{animation:arrive .62s .09s cubic-bezier(.2,.82,.3,1) both}
+ .scene:not([hidden])>:not(header){animation:arrive .55s cubic-bezier(.2,.82,.3,1) both}
  @keyframes departCopy{to{opacity:0;transform:translateX(-8cqw)}}
  @keyframes arrive{from{opacity:0;transform:translateX(7cqw)}to{opacity:1;transform:none}}
 }
@@ -269,11 +272,28 @@ button:focus-visible{outline-color:#ffec82}
 #guide .frame:after{right:2.1cqw}
 .stage:has(#guide:not([hidden])) #full{bottom:8.66cqw;right:1.55cqw}
 
-/* Third screen: the live hunt board (/?tv=CODE#board) in a frame, so music and full screen carry on. */
-#to-board{position:absolute;z-index:3;left:37cqw;bottom:8.4cqw;display:flex;gap:.8cqw;align-items:center;padding:.7cqw 1.7cqw;background:#ffdf58;color:#142e62;box-shadow:0 .3cqw #173e99;border-radius:4cqw;font-size:1.4cqw;font-weight:700}
-#to-board svg{width:1.4cqw;height:1.4cqw}
-#to-board:hover{background:#fff0a3}
-#to-board:active{box-shadow:none;transform:translateY(.25cqw)}
+/* Buttons that move the evening on. The one Enter presses is yellow. */
+.go{display:flex;gap:.8cqw;align-items:center;padding:.7cqw 1.7cqw;background:#1439828c;color:#fff8db;border-radius:4cqw;font-size:1.4cqw;font-weight:700;white-space:nowrap}
+.go svg{width:1.4cqw;height:1.4cqw}
+.go:hover{background:#143982}
+.go.primary{background:#ffdf58;color:#142e62;box-shadow:0 .3cqw #173e99}
+.go.primary:hover{background:#fff0a3}
+.go.primary:active{box-shadow:none;transform:translateY(.25cqw)}
+#intro .welcome p:first-child{margin-bottom:.5cqw}
+#intro .plan{margin:0 0 1.5cqw;font-size:1.45cqw;color:#fff5c9}
+/* Paint countdown */
+.cd-time{font:800 10cqw/1 Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;color:#fff6d9;font-variant-numeric:tabular-nums;filter:url(#paintEdges)}
+#paint-note{font-size:1.82cqw;line-height:1.34;margin:.3cqw 0 1.2cqw;color:#fff5c9;font-weight:700}
+.row{display:flex;gap:1cqw;align-items:center}
+.cd-reset{font-size:1.2cqw;text-decoration:underline;text-underline-offset:.25cqw;color:#eaf1ff;padding:.7cqw}
+/* Best Dressed, then Merry Christmas and dinner */
+.scene{position:absolute;inset:0 0 7cqw;z-index:3;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;text-align:center;text-shadow:0 .09cqw .23cqw #11367c59}
+.scene h1{font:800 11cqw/1 Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;letter-spacing:-.02em;color:#fff6d9;margin:0;filter:url(#paintEdges)}
+.scene h1 em{color:#ffdf58;font-style:normal}
+.scene p{margin:0;font-size:3cqw;line-height:1.3;font-weight:700}
+.scene p.dinner{font:800 5.4cqw/1.1 Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;color:#ffdf58}
+.scene .go{font-size:1.6cqw}
+/* The live hunt board (/?tv=CODE#board) in a frame, so music and full screen carry on. */
 #board{position:absolute;inset:0;z-index:5;background:#2464de}
 #board iframe{display:block;width:100%;height:100%;border:0}
 #board .icon{position:absolute;z-index:7;width:max(2.3vw,34px);height:max(2.3vw,34px)}
@@ -301,9 +321,10 @@ button:focus-visible{outline-color:#ffec82}
 <h1 aria-label="Merry Christmas!"></h1>
 
 <div class="welcome"><p>Welcome, Nexstreamers!<br><span>Let the festivities begin!</span></p>
+<p class="plan">Paint • Hunt • Best Dressed • Dinner</p>
 <button id="begin">Let’s begin<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
 <svg aria-hidden="true" class="star" viewBox="0 0 48 48" style="left:9.1%;top:19.2%;width:2.3cqw;animation-delay:-0s"><use href="#spark"/></svg><svg aria-hidden="true" class="star" viewBox="0 0 48 48" style="left:40.1%;top:25.6%;width:1.75cqw;animation-delay:-1.5s"><use href="#spark"/></svg></div>
-<div id="guide" hidden><header><button id="home" title="Return to welcome screen (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg>Nexstream Christmas Celebration 2026</button></header>
+<div id="guide" hidden><header><button class="prev" title="Back (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg>Nexstream Christmas Celebration 2026</button></header>
 <div class="copy">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><filter id="paintEdges" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <section><h1 aria-label="Paint your ornament!"><svg aria-hidden="true" viewBox="0 0 673 70"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#paintEdges)"><path transform="translate(6 5) rotate(1 12 25)" d="M7 48Q5 22 7 4C41 -3 41 32 8 29" stroke="#fff6d9"/><path transform="translate(45 6) rotate(-2 12 25)" d="M27 20C12 9 -1 28 6 42C13 55 26 43 27 27M28 18Q26 33 29 47" stroke="#fff6d9"/><path transform="translate(82 4) rotate(2 12 25)" d="M6 19L7 47M6 4L6.4 4" stroke="#fff6d9"/><path transform="translate(98 5) rotate(-1 12 25)" d="M5 18L6 47M6 34C10 12 27 10 28 28L29 47" stroke="#fff6d9"/><path transform="translate(136 6) rotate(0 12 25)" d="M12 7Q11 18 12 38Q13 51 24 45M2 21L24 19" stroke="#fff6d9"/><path transform="translate(186 5) rotate(-2 12 25)" d="M3 18Q10 35 17 44M30 18Q23 43 9 58" stroke="#fff6d9"/><path transform="translate(223 6) rotate(2 12 25)" d="M18 17C2 15 -1 47 16 47C35 47 33 16 18 17" stroke="#fff6d9"/><path transform="translate(261 4) rotate(-1 12 25)" d="M5 18L6 37C7 56 27 45 28 30M28 17L29 47" stroke="#fff6d9"/><path transform="translate(299 5) rotate(0 12 25)" d="M5 18L6 47M6 34Q10 17 23 17" stroke="#fff6d9"/><path transform="translate(346 4) rotate(-2 12 25)" d="M18 17C2 15 -1 47 16 47C35 47 33 16 18 17" stroke="#ffdd57"/><path transform="translate(384 5) rotate(2 12 25)" d="M5 18L6 47M6 34Q10 17 23 17" stroke="#ffdd57"/><path transform="translate(413 6) rotate(-1 12 25)" d="M5 18L6 47M6 34C10 12 27 10 28 28L29 47" stroke="#ffdd57"/><path transform="translate(451 4) rotate(0 12 25)" d="M27 20C12 9 -1 28 6 42C13 55 26 43 27 27M28 18Q26 33 29 47" stroke="#ffdd57"/><path transform="translate(488 5) rotate(1 12 25)" d="M5 19L6 47M6 33C11 12 24 13 24 28L25 46M25 32C29 13 43 12 44 30L44 47" stroke="#ffdd57"/><path transform="translate(541 6) rotate(-2 12 25)" d="M5 33Q34 33 28 23C22 10 3 18 5 35Q8 54 29 44" stroke="#ffdd57"/><path transform="translate(578 4) rotate(2 12 25)" d="M5 18L6 47M6 34C10 12 27 10 28 28L29 47" stroke="#ffdd57"/><path transform="translate(616 5) rotate(-1 12 25)" d="M12 7Q11 18 12 38Q13 51 24 45M2 21L24 19" stroke="#ffdd57"/><path transform="translate(648 6) rotate(0 12 25)" d="M10 3L7 31M6 46L6.3 46" stroke="#ffdd57"/></g></svg></h1>
@@ -311,23 +332,27 @@ button:focus-visible{outline-color:#ffec82}
 <li><svg><use href="#tick"/></svg>Show it to the <strong>Committee for approval.</strong></li>
 <li><svg><use href="#tick"/></svg>Once it’s dry, <strong>hang it on the tree.</strong></li></ul></section>
 <div class="divider" aria-hidden="true"><svg color="#ffda51"><use href="#spark"/></svg></div>
-<section><h2 aria-label="Find your gift!"><svg aria-hidden="true" viewBox="0 0 453 70"><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#paintEdges)"><path transform="translate(6 5) rotate(1 12 25)" d="M7 48L6 6Q18 4 32 5M7 26L26 25" stroke="#fff6d9"/><path transform="translate(44 6) rotate(-2 12 25)" d="M6 19L7 47M6 4L6.4 4" stroke="#fff6d9"/><path transform="translate(60 4) rotate(2 12 25)" d="M5 18L6 47M6 34C10 12 27 10 28 28L29 47" stroke="#fff6d9"/><path transform="translate(98 5) rotate(-1 12 25)" d="M28 4Q26 24 29 47M27 24C16 9 1 23 6 40Q12 55 27 40" stroke="#fff6d9"/><path transform="translate(154 4) rotate(1 12 25)" d="M3 18Q10 35 17 44M30 18Q23 43 9 58" stroke="#fff6d9"/><path transform="translate(191 5) rotate(-2 12 25)" d="M18 17C2 15 -1 47 16 47C35 47 33 16 18 17" stroke="#fff6d9"/><path transform="translate(229 6) rotate(2 12 25)" d="M5 18L6 37C7 56 27 45 28 30M28 17L29 47" stroke="#fff6d9"/><path transform="translate(267 4) rotate(-1 12 25)" d="M5 18L6 47M6 34Q10 17 23 17" stroke="#fff6d9"/><path transform="translate(314 6) rotate(1 12 25)" d="M28 21C12 9 0 26 6 39Q12 52 27 37M28 18L28 45Q27 66 7 56" stroke="#ffdd57"/><path transform="translate(352 4) rotate(-2 12 25)" d="M6 19L7 47M6 4L6.4 4" stroke="#ffdd57"/><path transform="translate(368 5) rotate(2 12 25)" d="M10 48Q7 28 11 12Q13 2 23 5M2 24L22 23" stroke="#ffdd57"/><path transform="translate(396 6) rotate(-1 12 25)" d="M12 7Q11 18 12 38Q13 51 24 45M2 21L24 19" stroke="#ffdd57"/><path transform="translate(428 4) rotate(0 12 25)" d="M10 3L7 31M6 46L6.3 46" stroke="#ffdd57"/></g></svg></h2>
-<ul><li><svg><use href="#tick"/></svg>Look around the shared areas of the office for the gift with <strong>your number</strong> on it.</li>
-<li><svg><use href="#tick"/></svg>Leave other gifts where they are. <br>Need help? <strong>Ask for a hint!</strong></li></ul></section>
+<section id="paint-clock"><div class="cd-time" role="timer"></div><p id="paint-note"></p>
+<div class="row"><button class="go primary cd-start">Start countdown</button><button class="go" id="to-board" hidden>Gift hunt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button class="cd-reset" hidden>Reset</button></div></section>
 </div>
-<button id="to-board" hidden>Hunt board<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
 <div class="gallery" role="region" aria-label="Ornament inspiration">
 <button id="photos" class="holder" aria-label="Enlarge the current picture" title="Click to enlarge"></button>
 <svg viewBox="0 0 48 48" class="star s1" color="#e6a72d"><use href="#spark"/></svg><svg viewBox="0 0 48 48" class="star s2" color="#b32e29"><use href="#spark"/></svg>
 <svg viewBox="0 0 48 48" class="star s3" color="#e6a72d"><use href="#spark"/></svg><svg viewBox="0 0 48 48" class="star s4" color="#1c664b"><use href="#spark"/></svg>
 <div class="controls"><button class="icon" id="prev" title="Previous photo (←)" aria-label="Previous photo"><svg><use href="#left"/></svg></button><div id="dots"></div><button class="icon" id="next" title="Next photo (→)" aria-label="Next photo"><svg><use href="#right"/></svg></button><span id="count"></span><button id="play" class="icon" aria-label="Pause slideshow" title="Pause slideshow (Space)"><svg><use href="#pause"/></svg></button></div>
 </div>
-</div><audio id="music" autoplay preload="auto" loop src="/welcome/jingle-bells.mp3"></audio>
+</div>
+<div class="scene" id="dressed" hidden><header><button class="prev" title="Back (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg>Nexstream Christmas Celebration 2026</button></header>
+<h1>Best <em>Dressed</em></h1><p>Two winners. Come up for your prizes and a photo!</p><button class="go primary" data-next>Merry Christmas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div class="scene" id="closing" hidden><header><button class="prev" title="Back (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg>Nexstream Christmas Celebration 2026</button></header>
+<h1>Merry <em>Christmas!</em></h1><p id="thanks">Thank you, Santas!</p><p class="dinner" id="dinner" hidden>Dinner is served!</p><button class="go primary" id="to-dinner" data-next>Dinner<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<audio id="music" autoplay preload="auto" loop src="/welcome/jingle-bells.mp3"></audio>
 <button class="icon" id="sound" aria-pressed="true" aria-label="Mute Christmas music" title="Mute Christmas music"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M2.5 9H6L11 5V19L6 15H2.5Z" fill="currentColor"/><path class="audible" d="M15 8.5Q18.5 12 15 15.5M18.5 5Q25 12 18.5 19"/><path class="muted" d="M15.5 9L21.5 15M21.5 9L15.5 15"/></svg></button>
 <button class="icon" id="full" title="Full screen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
 <div id="light" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo"><img id="big" alt=""><button class="icon" id="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5L19 19M5 19L19 5"/></svg></button><button class="icon" id="back" aria-label="Previous"><svg><use href="#left"/></svg></button><button class="icon" id="forward" aria-label="Next"><svg><use href="#right"/></svg></button></div>
 </div>
-<div id="board" hidden><button class="icon" id="leave" title="Back to the guide (Home)" aria-label="Back to the guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></main>
+<div id="board" hidden><button class="icon" id="leave" title="Back to painting (Home)" aria-label="Back to painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></main>
+<script src="/tv/countdown.js"></script>
 <script>
 const images=[["/welcome/photo-01.webp", "Painting a reindeer surrounded by leaves"], ["/welcome/photo-02.webp", "Christmas trees and folk flowers"], ["/welcome/photo-03.webp", "Miniature winter scenes and a wreath"], ["/welcome/photo-04.webp", "Brushstrokes, berries and stars"], ["/welcome/photo-05.webp", "Portrait baubles"], ["/welcome/photo-06.webp", "Flower garlands and bows"], ["/welcome/photo-07.webp", "Nutcracker, carols and a reindeer"], ["/welcome/photo-08.webp", "Chequered and floral designs"], ["/welcome/photo-09.webp", "Twelve simple festive patterns"], ["/welcome/photo-10.webp", "Woodland animals and Christmas motifs"]];
 const $=id=>document.getElementById(id);
@@ -341,7 +366,7 @@ images.forEach(([src,desc],i)=>{
 });
 function schedule(){
  clearTimeout(clock);
- if($('intro').hidden&&$('board').hidden&&playing&&$('light').hidden&&!document.hidden)clock=setTimeout(()=>show(index+1),delay);
+ if(!$('guide').hidden&&playing&&$('light').hidden&&!document.hidden)clock=setTimeout(()=>show(index+1),delay);
 }
 function show(i){
  index=(i+n)%n;
@@ -377,59 +402,95 @@ $('full').onclick=async()=>{
  else await(v.requestFullscreen||v.webkitRequestFullscreen).call(v);
  }catch{alert('Open this file in your browser and use its View menu to enter full screen.')}
 };
-function enterGuide(){
- if($('intro').depart)$('intro').depart(()=>welcome(false));
- else welcome(false);
-}
-function welcome(on){
- $('intro').hidden=!on;
- $('guide').hidden=on;
- if(on){schedule();$('begin').focus({preventScroll:true})}
- else{show(0);$('begin').blur()}
-}
-$('begin').onclick=enterGuide;
-$('home').onclick=()=>welcome(true);
 const code=new URLSearchParams(location.search).get('tv');
-/** Shows or leaves the hunt board. #board in the address makes a refresh come back to it. */
-function board(on){
- if(on===!$('board').hidden)return;
- $('board').hidden=!on;
+/** The evening in order, with the address hash that brings a refresh back to each screen. */
+const screens=[['intro',''],['guide','#paint'],['board','#board'],['dressed','#dressed'],['closing','#closing'],['dinner','#dinner']];
+let at=0;
+function go(to){
+ if(to<0||to>=screens.length||to===at||(to>1&&!code))return;
+ at=to;
+ const [name,hash]=screens[at],on=name==='board';
+ history.replaceState(null,'',location.pathname+location.search+hash);
+ $('board').querySelector('iframe')?.remove();
  for(const id of ['sound','full'])(on?$('board'):document.querySelector('.stage')).append($(id));
  document.querySelector('.stage').inert=on;
- history.replaceState(null,'',location.pathname+location.search+(on?'#board':''));
+ $('intro').hidden=name!=='intro';
+ $('guide').hidden=name!=='guide';
+ $('dressed').hidden=name!=='dressed';
+ $('closing').hidden=name!=='closing'&&name!=='dinner';
+ $('dinner').hidden=name!=='dinner';
+ $('thanks').hidden=$('to-dinner').hidden=name==='dinner';
+ $('board').hidden=!on;
  if(on){
-  $('intro').hidden=true;$('guide').hidden=false;
   const f=document.createElement('iframe');f.title='Hunt board';f.src='/?tv='+encodeURIComponent(code)+'#board';
   f.onload=()=>f.contentWindow.addEventListener('keydown',boardKey);
-  $('board').prepend(f);clearTimeout(clock);
- }else{$('board').querySelector('iframe').remove();show(index)}
+  $('board').prepend(f);
+ }
+ if(document.activeElement!==document.body)document.activeElement.blur();
+ if(name==='guide')show(0);else schedule();
+ if(name==='intro')$('begin').focus({preventScroll:true});
+}
+function next(){
+ if(at===0&&$('intro').depart)$('intro').depart(()=>go(1));
+ else go(at+1);
+}
+/** Enter presses the yellow button. A quick second press is ignored, so it can't skip a screen. */
+let pressed=-1e9;
+function pressPrimary(root,e){
+ if(e.repeat||performance.now()-pressed<1500)return;
+ const b=[...root.querySelectorAll('.primary')].find(b=>b.offsetParent);
+ if(b){pressed=performance.now();b.click()}
 }
 function boardKey(e){
  if(e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='Home')board(false);
+ if(e.key==='Home')go(at-1);
+ else if(e.key==='Enter'&&!e.target.closest?.('button')){
+  const doc=$('board').querySelector('iframe').contentDocument;if(doc)pressPrimary(doc,e);
+ }
  else if(e.key.toLowerCase()==='f')$('full').click();
  else return;
  e.preventDefault();
 }
+$('begin').onclick=$('to-board').onclick=next;
+for(const b of document.querySelectorAll('[data-next]'))b.onclick=next;
+for(const b of document.querySelectorAll('.prev,#leave'))b.onclick=()=>go(at-1);
 $('to-board').hidden=!code;
-$('to-board').onclick=()=>board(true);
-$('leave').onclick=()=>board(false);
+// The board's own Best Dressed button.
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='tv-next'&&screens[at][0]==='board')next()});
+tvCountdown($('paint-clock'),'tv-paint-end',30,left=>{
+ $('to-board').classList.toggle('primary',left!==null);
+ const note=left===null?'30 minutes to paint. Ready?'
+  :left===0?'Brushes down! Still wet? Hang it after dinner.'
+  :left<=300?'Nearly time! Finish up and get your phone ready.'
+  :left<=900?'Over halfway. If it looks terrible, call it abstract.'
+  :'Paint anything you like!';
+ if($('paint-note').textContent!==note)$('paint-note').textContent=note;
+});
 document.addEventListener('keydown',e=>{
- if(!$('board').hidden)return boardKey(e);
- if(code&&e.key==='Enter'&&$('intro').hidden&&$('light').hidden&&e.target===document.body&&!e.repeat){board(true);return}
+ const name=screens[at][0];
+ if(name==='board')return boardKey(e);
  if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const onButton=e.target.closest?.('button');
  if(e.target===$('sound')&&(e.key==='Enter'||e.code==='Space'))return;
- if(!$('intro').hidden && e.key.toLowerCase()!=='f'){
+ if(name==='intro'&&e.key.toLowerCase()!=='f'){
   if(e.key==='Enter' && e.target===$('full'))return;
-  if(['Enter','ArrowRight','PageDown'].includes(e.key)||e.code==='Space'){e.preventDefault();if(!e.repeat)enterGuide()}
+  if(['Enter','ArrowRight','PageDown'].includes(e.key)||e.code==='Space'){e.preventDefault();if(!e.repeat){pressed=performance.now();next()}}
   return;
  }
- if(e.key==='Home'&&$('light').hidden){e.preventDefault();welcome(true);return}
+ if(name!=='guide'&&e.key.toLowerCase()!=='f'){
+  if(onButton&&(e.key==='Enter'||e.code==='Space'))return;
+  if(['Home','ArrowLeft','PageUp'].includes(e.key))go(at-1);
+  else if(['Enter','ArrowRight','PageDown'].includes(e.key)||e.code==='Space')pressPrimary($('viewer'),e);
+  else return;
+  e.preventDefault();return;
+ }
+ if(e.key==='Enter'&&$('light').hidden&&!onButton){e.preventDefault();pressPrimary($('guide'),e);return}
+ if(e.key==='Home'&&$('light').hidden){e.preventDefault();go(at-1);return}
  if(e.key==='ArrowRight'||e.key==='PageDown')show(index+1);
  else if(e.key==='ArrowLeft'||e.key==='PageUp')show(index-1);
  else if(e.key==='Escape'&&!$('light').hidden)zoom(false);
  else if(e.key.toLowerCase()==='f')$('full').click();
- else if(e.code==='Space'&&$('light').hidden)toggle();
+ else if(e.code==='Space'&&$('light').hidden&&!onButton)toggle();
  else return;
  e.preventDefault();
 });
@@ -440,7 +501,7 @@ for(const target of [$('photos'),$('light')]){
  target.addEventListener('click',e=>{if(performance.now()<blockUntil){e.stopImmediatePropagation();e.preventDefault()}},true)
 }
 show(0);
-if(code&&location.hash==='#board')board(true);
+go(Math.max(0,screens.findIndex(([,hash])=>hash&&hash===location.hash)));
 </script>
 <script src="/welcome/music.js"></script>
 <script src="/welcome/ride.js"></script></body></html>

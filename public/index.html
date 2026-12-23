@@ -150,9 +150,19 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
 .tv-brand{font-size:clamp(12px,1.2vw,26px);letter-spacing:.14em;font-weight:700;text-transform:uppercase}
 .tv-title{font-size:clamp(44px,5.2vw,112px);font-weight:800;color:#FFF6D9;line-height:1.05}
 .tv-title em{color:var(--gold);font-style:normal}
-.tv-big{font-family:var(--display);font-weight:800;color:#FFF6D9;font-size:clamp(110px,min(15vw,30vh),340px);line-height:.95;letter-spacing:-.03em;margin-top:auto}
+.tv-big{font-family:var(--display);font-weight:800;color:#FFF6D9;font-size:clamp(90px,min(10.5vw,19vh),240px);line-height:.95;letter-spacing:-.03em;margin-top:auto}
 .tv-of{font-size:clamp(22px,2.2vw,46px);font-weight:700}
 .tv-dinner{font-size:clamp(20px,1.8vw,38px);line-height:1.3;color:#FFF5C9;margin-bottom:auto}
+.tv-clock{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(8px,.8vw,18px)}
+.tv-clock .cd-time{flex-basis:100%;font-family:var(--display);font-weight:800;color:var(--gold);font-size:clamp(56px,min(6vw,12vh),140px);line-height:1;font-variant-numeric:tabular-nums}
+.tv-btn{font:700 clamp(16px,1.4vw,30px)/1.2 var(--body);padding:.5em 1.2em;border:0;border-radius:4em;background:#143982;color:#FFF8DB;cursor:pointer}
+.tv-btn.primary{background:var(--gold);color:var(--navy);box-shadow:0 .2em #173E99}
+.tv-btn:focus-visible,.cd-reset:focus-visible{outline:3px solid #FFEC82;outline-offset:3px}
+.cd-reset{font:400 clamp(14px,1.1vw,24px)/1.2 var(--body);background:none;border:0;padding:.5em;color:#EAF1FF;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.tv-rules{font-size:clamp(20px,2vw,42px);line-height:1.35}
+.tv-rules h2{font-size:2em;font-weight:800;color:var(--navy)}
+.tv-main.tv-rules ol{list-style:decimal;padding-left:1.4em;gap:.7em}
+.tv-rules li::marker{font-weight:800}
 .tv-frame{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(34px,3.2vw,64px) clamp(20px,2.4vw,48px) clamp(20px,2vw,40px)}
 .tv-frame::before{content:"";position:absolute;inset:0;background:var(--surface);border-radius:8px;transform:rotate(.7deg);box-shadow:0 .5vw 1.2vw #0D2D744A}
 .tv-tape{position:absolute;top:-14px;left:50%;width:clamp(110px,10vw,200px);height:clamp(28px,2.4vw,48px);transform:translateX(-50%) rotate(-4deg);
@@ -186,7 +196,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
 .tv-over.finale em{color:var(--gold);font-style:normal}
 .tv-over.finale{padding-bottom:1.2vh}
 .tv-over.finale strong{margin-block:auto}
-.tv-over .tv-car{--car:min(50vh,70vw);flex:none}
+.tv-over .tv-car{--car:min(40vh,70vw);flex:none}
 .confetti{position:absolute;top:-6vh;width:1.1vw;height:2vw;border-radius:2px;opacity:0}
 @media (min-width:900px){
   body.tv{height:100dvh;overflow:hidden;padding:0}
@@ -345,9 +355,24 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
           <span class="tv-big painted" id="tv-count">0</span>
           <span class="tv-of" id="tv-of">of 0 gifts found</span>
           <p class="tv-dinner" id="tv-dinner"></p>
+          <div class="tv-clock" id="tv-clock">
+            <span class="cd-time painted" role="timer"></span>
+            <button class="tv-btn primary cd-start" type="button">Start countdown</button>
+            <button class="tv-btn" id="tv-next" type="button" hidden>Best Dressed →</button>
+            <button class="cd-reset" type="button" hidden>Reset</button>
+          </div>
         </div>
         <div class="tv-frame">
           <div class="tv-tape" aria-hidden="true"></div>
+          <div class="tv-main tv-rules" id="tv-rules" hidden>
+            <h2>Find your gift!</h2>
+            <ol>
+              <li>Open the app and go to <b>Hunt day</b> for your number and clues.</li>
+              <li>Only take the gift with <b>your number</b>. Leave the others where they are.</li>
+              <li>Found it? Tap <b>“I found my gift”</b> and watch for your name here.</li>
+              <li>Then help someone who's still looking.</li>
+            </ol>
+          </div>
           <div class="tv-main" id="tv-people"></div>
           <img class="tv-cat" src="/tv/cat.webp" alt="">
         </div>
@@ -383,12 +408,13 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     </div>
     <div class="card">
       <div><span class="eyebrow">Step 4 · Wed 23 Dec</span><h2>Hunt board on the TV</h2></div>
-      <p class="muted">Open the TV link on the office screen. It starts with the welcome and guide screens; <b>Hunt board</b> then shows who has found their gift. It shows names, found status and finishing order only, no gift numbers. Anyone with the link can see it, so turn it off after the event.</p>
+      <p class="muted">Open the TV link on the office screen. It goes from welcome to painting, the gift hunt, Best Dressed and Merry Christmas; you press the button (or Enter) to move on, and <b>Start countdown</b> when painting or the hunt begins. The hunt board shows names, found status and finishing order only, no gift numbers. Anyone with the link can see it, so turn it off after the event.</p>
       <div id="tv-link" class="view"></div>
     </div>
   </section>
 </main>
 
+<script src="/tv/countdown.js"></script>
 <script>
 (() => {
   // Display-only dates (Malaysia time). The server decides when clues unlock.
@@ -851,6 +877,32 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
   let tvQueue = [];        // finds waiting for their banner
   let tvTimer = null;      // set while a banner or the finale is on screen
   let tvFinaleDone = false; // finale already shown for this "everyone found" state
+  let tvLeft = null;       // seconds left in the hunt countdown; null until it's started
+  function tvNext() { parent.postMessage("tv-next", location.origin); } // the welcome page changes the screen
+  /** The line under the count, the countdown and the rules: everything that changes between updates. */
+  function renderHunt() {
+    const d = tvData;
+    if (!d) return;
+    const n = d.total - d.foundCount, all = d.total > 0 && n <= 0;
+    const text = !d.total ? ""
+      : !d.huntStarted ? "The hunt starts Wed 23 Dec."
+      : all ? "Everyone's found their gift. Best Dressed is next!"
+      : tvLeft === null ? "Wait for “go!”"
+      : tvLeft === 0 ? "Time's up! Still looking? We'll take you to your gift."
+      : tvLeft <= 300 ? `${n} still to find. Stuck? Ask Ryan or Snitco for a hint.`
+      : `${n} still to find.`;
+    if ($("#tv-dinner").textContent !== text) $("#tv-dinner").textContent = text;
+    $("#tv-clock .cd-time").hidden = all;
+    if (all) $("#tv-clock .cd-start").hidden = $("#tv-clock .cd-reset").hidden = true;
+    $("#tv-next").classList.toggle("primary", all || tvLeft !== null);
+    // The rules hold the frame until the hunt is on, then the names take over.
+    const rules = tvLeft === null && !d.foundCount;
+    if ($("#tv-rules").hidden === rules) {
+      $("#tv-rules").hidden = !rules;
+      $("#tv-people").hidden = rules;
+      if (!rules) fitTv();
+    }
+  }
   function clearOver() { clearTimeout(tvTimer); tvTimer = null; $("#tv-over").replaceChildren(); }
   function showOver(el, ms) {
     $("#tv-over").replaceChildren(el);
@@ -873,7 +925,8 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     const bits = Array.from({ length: 48 }, (_, i) => h("i", { class: "confetti", "aria-hidden": "true",
       style: `left:${Math.random() * 100}%;background:${colors[i % 4]};--t:${5 + Math.random() * 4}s;--d:${Math.random() * 4}s;--r:${Math.random() * 1080 - 540}deg` }));
     showOver(h("div", { class: "tv-over finale" }, ...bits,
-      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Best Dressed is next!")), tvCar()), 45000);
+      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Best Dressed is next!")),
+      parent === window ? null : h("button", { class: "tv-btn primary", type: "button", onclick: tvNext }, "Best Dressed →"), tvCar()), 45000);
   }
   /** Largest text scale at which every name fits without scrolling. */
   function fitTv() {
@@ -900,10 +953,6 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     $("#tv-count").textContent = found;
     $("#tv-of").textContent = `of ${total} gifts found`;
     $("#v-tv .tv-road").style.setProperty("--p", total ? Math.min(1, found / total) : 0);
-    $("#tv-dinner").textContent = !total ? ""
-      : !d.huntStarted ? "The hunt starts Wed 23 Dec."
-      : found >= total ? "Everyone's found their gift. Best Dressed is next!"
-      : `${total - found} still to find.`;
     const done = people.filter((p) => p.found), looking = people.filter((p) => !p.found);
     const names = new Set(done.map((p) => p.name));
     const fresh = tvFound ? done.filter((p) => !tvFound.has(p.name)) : [];
@@ -916,12 +965,13 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
       looking.length ? h("div", { class: "tv-look" }, h("h2", {}, d.huntStarted ? "Still looking" : "Taking part"), h("ul", {}, ...looking.map(item))) : null,
       people.length ? null : h("p", { class: "muted" }, "No one's in yet."),
     ].filter(Boolean));
+    renderHunt();
     fitTv();
     // Undone finds lose their banner, and an undo takes the finale down.
     tvQueue = [...tvQueue.filter((p) => names.has(p.name)), ...fresh];
     if (found < total) { tvFinaleDone = false; if ($("#tv-over .finale")) clearOver(); }
     nextOver();
-    setStatus($("#tv-status"), `Updated ${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. Refreshes every 10 seconds.`);
+    setStatus($("#tv-status"), "");
   }
   async function tvLoad() {
     if (tvBusy || document.hidden) return;
@@ -948,6 +998,9 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
       const size = 0.2 + Math.random() * 0.45, t = 14 + Math.random() * 14;
       return h("i", { style: `left:${Math.random() * 100}%;width:${size}vw;height:${size}vw;--t:${t}s;--d:${-Math.random() * t}s` });
     })));
+    $("#tv-next").hidden = parent === window; // on its own, the board has no next screen
+    $("#tv-next").onclick = tvNext;
+    tvCountdown($("#tv-clock"), "tv-hunt-end", 15, (left) => { tvLeft = left; renderHunt(); });
     tvLoad();
     setInterval(tvLoad, 10000);
     addEventListener("resize", fitTv);
