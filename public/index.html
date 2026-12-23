@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='5' rx='1' fill='%23B08835'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23A3313C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Mulish:wght@400;600;700&family=DM+Sans:wght@400;700&family=Grandstander:wght@800&display=swap">
 <style>
 /* Layout: pine header band like the event proposal, tab strip, one centred column of task cards per view. */
 :root{
@@ -131,51 +131,78 @@ button.chip{cursor:pointer;font-family:inherit}
 .numtag{flex:none;min-width:40px;font-family:var(--display);font-style:italic;font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .spot{white-space:pre-wrap}
 
-/* TV mode: one dark, read-only screen. From 900px wide nothing scrolls; fitTv() scales the names to fit. */
-body.tv{color-scheme:dark;--bg:#10291E;--surface:#1A3B2C;--ink:#F3EDDD;--muted:#B9C4B4;--line:#2F5241;--gold:#D8B467;--gold-soft:#2F2915;--ok:#D8B467;--berry:#F0A0A4}
+/* TV mode: a read-only screen in the painted style of the Nexstream Christmas page (art in /tv).
+   Santa's car is the progress bar. From 900px wide nothing scrolls; fitTv() scales the names to fit. */
+body.tv{color-scheme:light;--bg:#2464DE;--surface:#FFF9EB;--ink:#FFFEFA;--muted:#EAF1FF;--line:#DDECFFA6;--gold:#FFDF58;--berry:#FFDF58;--navy:#142E62;
+  --display:"Grandstander","Chalkboard SE","Comic Sans MS",sans-serif;--body:"DM Sans",Arial,sans-serif;--car:clamp(110px,10.4vw,270px)}
+body.tv::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/tv/scene.webp) center bottom/cover no-repeat}
 body.tv .band{display:none}
-body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
-.tv-grid{display:grid;gap:32px}
-.tv-side{display:flex;flex-direction:column;gap:clamp(12px,2vh,24px);min-width:0}
-.tv-title{font-size:clamp(26px,2.4vw,48px)}
-.tv-title em{color:var(--gold)}
-.tv-big{font-family:var(--display);font-size:clamp(110px,17vw,340px);line-height:.95;font-variant-numeric:tabular-nums;margin-top:auto}
-.tv-of{font-size:clamp(20px,2vw,40px);color:var(--muted)}
-.tv-dinner{font-size:clamp(20px,1.9vw,38px);line-height:1.3;font-weight:700;margin-bottom:auto}
-.tv-progress{height:14px}
-.tv-main{--s:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:calc(var(--s)*28px);font-size:calc(var(--s)*clamp(18px,1.7vw,34px))}
+body.tv main.wrap{max-width:none;padding:clamp(24px,3.6vw,70px) clamp(20px,5.2vw,100px) calc(var(--car) + 32px)}
+body.tv .status{font-size:clamp(13px,.95vw,20px)}
+body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var(--ink)}
+.painted{filter:url(#paint-edges)}
+.tv-grid{display:grid;gap:48px}
+.tv-side{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,20px);min-width:0;text-shadow:0 .09vw .23vw #11367C59}
+.tv-brand{font-size:clamp(12px,1.2vw,26px);letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.tv-title{font-size:clamp(44px,5.2vw,112px);font-weight:800;color:#FFF6D9;line-height:1.05}
+.tv-title em{color:var(--gold);font-style:normal}
+.tv-big{font-family:var(--display);font-weight:800;color:#FFF6D9;font-size:clamp(110px,min(15vw,30vh),340px);line-height:.95;letter-spacing:-.03em;margin-top:auto}
+.tv-of{font-size:clamp(22px,2.2vw,46px);font-weight:700}
+.tv-dinner{font-size:clamp(20px,1.8vw,38px);line-height:1.3;color:#FFF5C9;margin-bottom:auto}
+.tv-frame{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(34px,3.2vw,64px) clamp(20px,2.4vw,48px) clamp(20px,2vw,40px)}
+.tv-frame::before{content:"";position:absolute;inset:0;background:var(--surface);border-radius:8px;transform:rotate(.7deg);box-shadow:0 .5vw 1.2vw #0D2D744A}
+.tv-tape{position:absolute;top:-14px;left:50%;width:clamp(110px,10vw,200px);height:clamp(28px,2.4vw,48px);transform:translateX(-50%) rotate(-4deg);
+  background:repeating-linear-gradient(90deg,#FFF4DA4F 0 12px,transparent 12px 24px),repeating-linear-gradient(0deg,#FFF4DA4F 0 12px,transparent 12px 24px),#F45896}
+.tv-cat{position:absolute;right:4%;top:0;width:clamp(64px,6vw,120px);transform:translateY(-50%) rotate(9deg)}
+.tv-main{--s:1;position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:calc(var(--s)*28px);font-size:calc(var(--s)*clamp(18px,1.6vw,32px))}
 .tv-main ol,.tv-main ul{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
 .tv-main .nm{min-width:0;overflow-wrap:anywhere;line-height:1.2}
-.tv-top{grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr))}
-.tv-top li{display:flex;flex-direction:column;gap:.2em;padding:.8em 1em;border-radius:14px;background:var(--gold);color:#1E1A10;min-width:0}
+.tv-main .place{font-weight:800}
+.tv-top{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+.tv-top li{display:flex;flex-direction:column;gap:.2em;padding:.7em 1em;border-radius:18px;background:var(--gold);min-width:0}
 .tv-top .place{color:inherit;font-size:1.9em;line-height:1.1}
-.tv-top .nm{font-size:1.25em;font-weight:700}
-.tv-rest{grid-template-columns:repeat(auto-fill,minmax(min(100%,11em),1fr))}
-.tv-rest li{display:flex;align-items:baseline;gap:.6em;padding:.5em .8em;border-radius:14px;background:var(--surface);font-weight:700;min-width:0}
-.tv-rest .place{font-size:1.15em;min-width:2.2em}
-.tv-look h2{font-size:1.2em;color:var(--muted);margin-bottom:.5em}
-.tv-look ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5em),1fr));gap:.35em 1.2em}
-.tv-over{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:6vw;text-align:center;overflow:hidden;background:var(--bg)}
-.tv-over.banner{inset:auto 0 0;padding:4vh 6vw;background:#A3313C;color:#FFF8EC}
-.tv-over strong{position:relative;z-index:1;font-family:var(--display);font-weight:500;font-size:clamp(40px,6.4vw,130px);line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
+.tv-top .nm{font-size:1.15em;font-weight:700}
+.tv-rest{grid-template-columns:repeat(auto-fill,minmax(min(100%,10em),1fr))}
+.tv-rest li{display:flex;align-items:baseline;gap:.5em;padding:.45em .8em;border-radius:14px;background:#DCEBFF;font-weight:700;min-width:0}
+.tv-rest .place{font-size:1.1em;min-width:2.2em}
+.tv-look h2{font-size:1.5em;font-weight:800;color:var(--navy);margin-bottom:.45em}
+.tv-look ul{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5em),1fr));gap:.4em 1.2em}
+.tv-car{position:relative;width:var(--car);aspect-ratio:1}
+.tv-car img{position:absolute;inset:0;width:100%;height:100%}
+.tv-car img.wheel{inset:77.1% auto auto 11%;width:22%;height:22%;transform:rotate(calc(var(--p,0)*3400deg))}
+.tv-car img.wheel.front{left:65%}
+.tv-road{position:fixed;left:2vw;bottom:1.2vh;z-index:-1;pointer-events:none;transform:translateX(calc(var(--p,0)*(94vw - var(--car))))}
+.tv-snow{display:none}
+.tv-over{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vh 6vw;text-align:center;overflow:hidden;background:url(/tv/scene.webp) center bottom/cover #2464DE}
+/* At the top, so the car stays in view while it drives on. */
+.tv-over.banner{inset:0 0 auto;padding:4vh 6vw;background:var(--gold);color:var(--navy);box-shadow:0 .5vw 1.2vw #0D2D744A}
+.tv-over strong{position:relative;z-index:1;font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,130px);line-height:1.12;overflow-wrap:anywhere;text-wrap:balance}
 .tv-over span{font-size:clamp(20px,2.4vw,48px);font-weight:700}
-.tv-over.finale strong{font-size:clamp(48px,9vw,190px)}
-.tv-over.finale em{color:var(--gold)}
+.tv-over.finale strong{font-size:clamp(44px,min(7vw,13vh),160px);color:#FFF6D9}
+.tv-over.finale em{color:var(--gold);font-style:normal}
+.tv-over.finale{padding-bottom:1.2vh}
+.tv-over.finale strong{margin-block:auto}
+.tv-over .tv-car{--car:min(50vh,70vw);flex:none}
 .confetti{position:absolute;top:-6vh;width:1.1vw;height:2vw;border-radius:2px;opacity:0}
 @media (min-width:900px){
   body.tv{height:100dvh;overflow:hidden;padding:0}
-  body.tv main.wrap{height:100dvh}
+  body.tv main.wrap{height:100dvh;padding-bottom:max(20vh,calc(var(--car) + 2.4vh));gap:8px}
   body.tv #v-tv,body.tv #tv-board{flex:1;min-height:0}
-  .tv-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,4vw,90px)}
+  body.tv #v-tv{gap:8px}
+  .tv-grid{flex:1;min-height:0;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,90px)}
   .tv-main{overflow:hidden}
 }
 @media (prefers-reduced-motion:no-preference){
   .tv-main .new{animation:pop .8s cubic-bezier(.16,1,.3,1)}
-  .tv-over.banner{animation:rise .6s cubic-bezier(.16,1,.3,1)}
+  .tv-over.banner{animation:drop .6s cubic-bezier(.16,1,.3,1)}
   .confetti{animation:fall var(--t) var(--d) linear 3}
+  .tv-road,.tv-road .wheel{transition:transform 3s cubic-bezier(.45,.05,.3,1)}
+  .tv-snow{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .tv-snow i{position:absolute;top:-2vw;border-radius:50%;background:#fff;opacity:.6;animation:snow var(--t) var(--d) linear infinite}
 }
 @keyframes pop{from{transform:scale(.8);opacity:0}}
-@keyframes rise{from{transform:translateY(100%)}}
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes snow{to{transform:translate(3vw,104vh)}}
 @keyframes fall{0%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateY(112vh) rotate(var(--r))}}
 
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -299,6 +326,7 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
 
   <!-- TV BOARD (/?tv=CODE) -->
   <section class="view" id="v-tv" hidden>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint-edges" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <div class="card" id="tv-error" hidden>
       <div class="empty">
         <h3 id="tv-error-title">This TV link isn't working</h3>
@@ -308,13 +336,17 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     <div class="view" id="tv-board" hidden>
       <div class="tv-grid">
         <div class="tv-side">
-          <h1 class="tv-title">Secret <em>Santa</em></h1>
-          <span class="tv-big" id="tv-count">0</span>
+          <p class="tv-brand">Nexstream Christmas Celebration 2026</p>
+          <h1 class="tv-title painted">Secret <em>Santa</em></h1>
+          <span class="tv-big painted" id="tv-count">0</span>
           <span class="tv-of" id="tv-of">of 0 gifts found</span>
-          <div class="progress tv-progress" aria-hidden="true"><i id="tv-bar"></i></div>
           <p class="tv-dinner" id="tv-dinner"></p>
         </div>
-        <div class="tv-main" id="tv-people"></div>
+        <div class="tv-frame">
+          <div class="tv-tape" aria-hidden="true"></div>
+          <div class="tv-main" id="tv-people"></div>
+          <img class="tv-cat" src="/tv/cat.webp" alt="">
+        </div>
       </div>
     </div>
     <div id="tv-over" role="status"></div>
@@ -820,6 +852,10 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     $("#tv-over").replaceChildren(el);
     tvTimer = setTimeout(() => { clearOver(); nextOver(); }, ms);
   }
+  function tvCar(cls) {
+    const img = (src, c) => h("img", { src: `/tv/${src}.webp`, alt: "", class: c || "" });
+    return h("div", { class: "tv-car " + (cls || ""), "aria-hidden": "true" }, img("car"), img("wheel", "wheel"), img("wheel", "wheel front"));
+  }
   /** One banner at a time; the finale waits for the last banner, then gives way to the final board. */
   function nextOver() {
     if (tvTimer) return;
@@ -829,11 +865,11 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     const d = tvData;
     if (tvFinaleDone || !d || !d.huntStarted || !d.total || d.foundCount < d.total) return;
     tvFinaleDone = true;
-    const colors = ["#D8B467", "#A3313C", "#F3EDDD", "#5E9C78"];
+    const colors = ["#FFDF58", "#F45896", "#FFFEFA", "#EE2B2B"];
     const bits = Array.from({ length: 48 }, (_, i) => h("i", { class: "confetti", "aria-hidden": "true",
       style: `left:${Math.random() * 100}%;background:${colors[i % 4]};--t:${5 + Math.random() * 4}s;--d:${Math.random() * 4}s;--r:${Math.random() * 1080 - 540}deg` }));
     showOver(h("div", { class: "tv-over finale" }, ...bits,
-      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Dinner time!"))), 45000);
+      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Dinner time!")), tvCar()), 45000);
   }
   /** Largest text scale at which every name fits without scrolling. */
   function fitTv() {
@@ -859,7 +895,7 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     $("#tv-board").hidden = false;
     $("#tv-count").textContent = found;
     $("#tv-of").textContent = `of ${total} gifts found`;
-    setBar($("#tv-bar"), found, total);
+    $("#v-tv .tv-road").style.setProperty("--p", total ? Math.min(1, found / total) : 0);
     $("#tv-dinner").textContent = !total ? ""
       : !d.huntStarted ? "The hunt starts Wed 23 Dec."
       : found >= total ? "Everyone's found their gift. Dinner time!"
@@ -904,6 +940,10 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     $("#v-gate").hidden = true;
     $("#tabs").hidden = true;
     $("#v-tv").hidden = false;
+    $("#v-tv").append(tvCar("tv-road"), h("div", { class: "tv-snow", "aria-hidden": "true" }, ...Array.from({ length: 28 }, () => {
+      const size = 0.2 + Math.random() * 0.45, t = 14 + Math.random() * 14;
+      return h("i", { style: `left:${Math.random() * 100}%;width:${size}vw;height:${size}vw;--t:${t}s;--d:${-Math.random() * t}s` });
+    })));
     tvLoad();
     setInterval(tvLoad, 10000);
     addEventListener("resize", fitTv);
