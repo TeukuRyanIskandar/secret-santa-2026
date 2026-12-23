@@ -323,7 +323,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
         <li>Your clues unlock here on Wed 23 Dec.</li>
         <li>Follow them and look for the gift labelled with your number.</li>
         <li>Leave other people's gifts where they are.</li>
-        <li>Found yours? Tap "I found my gift" or tell an organizer, then help anyone still searching. Dinner waits for the last gift.</li>
+        <li>Found yours? Tap "I found my gift" or tell an organizer, then help anyone still searching. Best Dressed is next, then dinner.</li>
       </ol>
     </details>
   </section>
@@ -665,7 +665,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     $("#found-count").textContent = foundN;
     $("#found-of").textContent = `of ${list.length} gifts found`;
     setBar($("#found-bar"), foundN, list.length);
-    $("#dinner-line").textContent = !list.length ? "" : foundN === list.length ? "Everyone's found their gift. Dinner time!" : `Dinner waits for the last ${list.length - foundN}.`;
+    $("#dinner-line").textContent = !list.length ? "" : foundN === list.length ? "Everyone's found their gift. Best Dressed is next!" : `${list.length - foundN} still to find.`;
 
     // Finishers in finishing order, then those still looking (you first, then by name).
     const sorted = [...list].sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
@@ -873,7 +873,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     const bits = Array.from({ length: 48 }, (_, i) => h("i", { class: "confetti", "aria-hidden": "true",
       style: `left:${Math.random() * 100}%;background:${colors[i % 4]};--t:${5 + Math.random() * 4}s;--d:${Math.random() * 4}s;--r:${Math.random() * 1080 - 540}deg` }));
     showOver(h("div", { class: "tv-over finale" }, ...bits,
-      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Dinner time!")), tvCar()), 45000);
+      h("strong", {}, "Everyone's found their gift. ", h("em", {}, "Best Dressed is next!")), tvCar()), 45000);
   }
   /** Largest text scale at which every name fits without scrolling. */
   function fitTv() {
@@ -902,8 +902,8 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     $("#v-tv .tv-road").style.setProperty("--p", total ? Math.min(1, found / total) : 0);
     $("#tv-dinner").textContent = !total ? ""
       : !d.huntStarted ? "The hunt starts Wed 23 Dec."
-      : found >= total ? "Everyone's found their gift. Dinner time!"
-      : `Dinner waits for the last ${total - found}.`;
+      : found >= total ? "Everyone's found their gift. Best Dressed is next!"
+      : `${total - found} still to find.`;
     const done = people.filter((p) => p.found), looking = people.filter((p) => !p.found);
     const names = new Set(done.map((p) => p.name));
     const fresh = tvFound ? done.filter((p) => !tvFound.has(p.name)) : [];
