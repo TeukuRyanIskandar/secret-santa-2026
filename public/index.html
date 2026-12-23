@@ -136,7 +136,7 @@ button.chip{cursor:pointer;font-family:inherit}
 .spot{white-space:pre-wrap}
 
 /* TV mode: a read-only screen in the painted style of the Nexstream Christmas page (art in /tv).
-   Santa's car is the progress bar. From 900px wide nothing scrolls; fitTv() scales the names to fit. */
+   On its own, Santa's car is the progress bar. From 900px wide nothing scrolls; fitTv() scales the names to fit. */
 body.tv{color-scheme:light;--bg:#2464DE;--surface:#FFF9EB;--ink:#FFFEFA;--muted:#EAF1FF;--line:#DDECFFA6;--gold:#FFDF58;--berry:#FFDF58;--navy:#142E62;
   --display:"Grandstander","Chalkboard SE","Comic Sans MS",sans-serif;--body:"DM Sans",Arial,sans-serif;--car:clamp(110px,10.4vw,270px)}
 body.tv::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/tv/scene.webp) center bottom/cover no-repeat}
@@ -207,6 +207,17 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
   .tv-grid{flex:1;min-height:0;grid-template-columns:minmax(0,5fr) minmax(0,3.6fr) minmax(0,5.4fr);gap:clamp(24px,2.6vw,60px)}
   .tv-photos{aspect-ratio:auto}
   .tv-main{overflow:hidden}
+}
+/* Inside the evening's screens (/welcome.html), the sky, snow, moving car and brand line behind the frame show
+   through. A frame is only see-through when its color scheme matches the page around it. */
+@media (min-width:900px){
+  .framed{color-scheme:light}
+  .framed body.tv{background:none}
+  .framed body.tv::before,.framed .tv-road,.framed .tv-snow,.framed .tv-over .tv-car{display:none}
+  .framed .tv-brand{visibility:hidden;margin-bottom:.5vw}
+  .framed .tv-over.banner{inset:5.8vw 5.1vw auto;padding:3.5vh 4vw;border-radius:1.6vw;animation-name:pop}
+  .framed .tv-over.finale{background:none;padding-bottom:20vh}
+  .framed #v-tv:has(.finale) #tv-board{visibility:hidden}
 }
 @media (prefers-reduced-motion:no-preference){
   .tv-photos img{transition:opacity .65s}
@@ -970,6 +981,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
   }
   function bootTv() {
     document.body.classList.add("tv");
+    document.documentElement.classList.toggle("framed", parent !== window);
     document.title = "Hunt board · Secret Santa 2026";
     $("#v-gate").hidden = true;
     $("#tabs").hidden = true;

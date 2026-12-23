@@ -189,8 +189,8 @@ body,.stage{background:#102558}
 #full:hover{background:white}
 button:focus-visible{outline-color:#ffec82}
 @media(prefers-reduced-motion:no-preference){
- #intro.leaving{pointer-events:none;animation:departCopy .62s ease-in both}
- .scene:not([hidden])>:not(header){animation:arrive .55s cubic-bezier(.2,.82,.3,1) both}
+ #intro.leaving{pointer-events:none;animation:departCopy .5s ease-in both}
+ .scene:not([hidden])>:not(header),#board:not([hidden]) iframe{animation:arrive .55s cubic-bezier(.2,.82,.3,1) both}
  @keyframes departCopy{to{opacity:0;transform:translateX(-8cqw)}}
  @keyframes arrive{from{opacity:0;transform:translateX(7cqw)}to{opacity:1;transform:none}}
 }
@@ -224,16 +224,23 @@ button:focus-visible{outline-color:#ffec82}
 .cats canvas{display:none;position:absolute;left:-3.904cqw;top:-4.945cqw;width:59.658cqw;height:33.966cqw;pointer-events:none}
 .cats.dancing canvas{display:block}
 .cats.dancing img{opacity:0}
-/* The live paint and hunt board (/?tv=CODE#board) in a frame, so music and full screen carry on. */
-#board{position:absolute;inset:0;z-index:5;background:#2464de}
+/* The live paint and hunt board (/?tv=CODE#board) in a see-through frame over the stage, so the scenery, car,
+   music and full screen carry on. It stays loaded and laid out while hidden, so it can appear at once. */
+#board{position:absolute;inset:0;margin:auto;width:min(100vw,177.7777778vh);width:min(100vw,177.7777778dvh);aspect-ratio:16/9;container-type:inline-size;z-index:5}
+#board[hidden]{display:block!important;visibility:hidden;opacity:0}
 #board iframe{display:block;width:100%;height:100%;border:0}
-#board .icon{position:absolute;z-index:7;width:max(2.3vw,34px);height:max(2.3vw,34px)}
-#board .icon svg{width:62%;height:62%}
-#leave{left:1.6vw;top:3.3vw;color:#fff8db;background:#1439828c}
-#leave:hover{color:#173372;background:#ffdf58}
-#board #sound{top:1.25vw;right:1.35vw}
-#board #full{bottom:1.35vw;right:1.65vw}
-@media(max-width:899px){#board #leave{top:auto;left:12px;bottom:12px;background:#143982}#board #sound{top:auto;right:56px;bottom:12px}#board #full{right:12px;bottom:12px}}
+#board header{z-index:7;text-shadow:0 .09cqw .23cqw #11367c59;left:5.1cqw;top:3.1cqw;color:#fff;letter-spacing:.15cqw;font-size:1.26cqw}
+@media(prefers-reduced-motion:no-preference){#board{transition:opacity .25s,visibility .25s}#board:not([hidden]){transition:none}}
+/* On a phone the board fills the screen, scrolls and brings its own scenery. */
+@media(max-width:899px){
+ #board{width:auto;aspect-ratio:auto;margin:0;background:#2464de}
+ #board .icon{position:absolute;width:34px;height:34px}
+ #board .icon svg{width:62%;height:62%}
+ #board #sound{top:auto;right:56px;bottom:12px}
+ #board #full{right:12px;bottom:12px}
+ #board header{top:auto;left:12px;bottom:12px;font-size:0}
+ #board .prev svg{width:34px;height:34px;padding:6px;background:#143982}
+}
 </style>
 </head>
 <body><main id="viewer">
@@ -259,7 +266,7 @@ button:focus-visible{outline-color:#ffec82}
 <button class="icon" id="sound" aria-pressed="true" aria-label="Mute Christmas music" title="Mute Christmas music"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M2.5 9H6L11 5V19L6 15H2.5Z" fill="currentColor"/><path class="audible" d="M15 8.5Q18.5 12 15 15.5M18.5 5Q25 12 18.5 19"/><path class="muted" d="M15.5 9L21.5 15M21.5 9L15.5 15"/></svg></button>
 <button class="icon" id="full" title="Full screen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
 </div>
-<div id="board" hidden><button class="icon" id="leave" title="Back to welcome (Home)" aria-label="Back to welcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></main>
+<div id="board" hidden><header><button class="prev" title="Back to welcome (Home)" aria-label="Back to welcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none" d="M20 12H4m7-7-7 7 7 7"/></svg>Nexstream Christmas Celebration 2026</button></header></div></main>
 <script>
 const $=id=>document.getElementById(id);
 $('full').onclick=async()=>{
@@ -273,12 +280,17 @@ const code=new URLSearchParams(location.search).get('tv');
 /** The evening in order, with the address hash that brings a refresh back to each screen. */
 const screens=[['intro',''],['board','#board'],['dressed','#dressed'],['closing','#closing'],['dinner','#dinner']];
 let at=0;
+// Load the board behind the welcome, ready for its turn.
+if(code){
+ const f=document.createElement('iframe');f.title='Paint and hunt board';f.src='/?tv='+encodeURIComponent(code)+'#board';
+ f.onload=()=>f.contentWindow.addEventListener('keydown',boardKey);
+ $('board').prepend(f);
+}
 function go(to){
  if(to<0||to>=screens.length||to===at||!code)return;
  at=to;
  const [name,hash]=screens[at],on=name==='board';
  history.replaceState(null,'',location.pathname+location.search+hash);
- $('board').querySelector('iframe')?.remove();
  for(const id of ['sound','full'])(on?$('board'):document.querySelector('.stage')).append($(id));
  document.querySelector('.stage').inert=on;
  $('intro').hidden=name!=='intro';
@@ -287,11 +299,6 @@ function go(to){
  $('dinner').hidden=name!=='dinner';
  $('thanks').hidden=$('to-dinner').hidden=name==='dinner';
  $('board').hidden=!on;
- if(on){
-  const f=document.createElement('iframe');f.title='Paint and hunt board';f.src='/?tv='+encodeURIComponent(code)+'#board';
-  f.onload=()=>f.contentWindow.addEventListener('keydown',boardKey);
-  $('board').prepend(f);
- }
  if(document.activeElement!==document.body)document.activeElement.blur();
  if(name==='intro')$('begin').focus({preventScroll:true});
 }
@@ -319,7 +326,7 @@ function boardKey(e){
 $('begin').onclick=next;
 $('begin').hidden=!code;
 for(const b of document.querySelectorAll('[data-next]'))b.onclick=next;
-for(const b of document.querySelectorAll('.prev,#leave'))b.onclick=()=>go(at-1);
+for(const b of document.querySelectorAll('.prev'))b.onclick=()=>go(at-1);
 // The board's own Best Dressed button.
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='tv-next'&&screens[at][0]==='board')next()});
 document.addEventListener('keydown',e=>{

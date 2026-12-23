@@ -232,9 +232,8 @@
       }
       ctx.globalAlpha=1;
     }
-    // Only refresh the snowy strip on the closing screens. The village stays still.
+    // Only refresh the snowy strip on the screens after the welcome. The village stays still.
     const roadTop=780, strip=layer(W,H-roadTop), miniature=.143;
-    const board=document.getElementById('board');
     // Prepare the small artwork once, so the long-running loop stays inexpensive.
     function shrink(src,size){
       const small=layer(size,size);
@@ -272,25 +271,32 @@
       smallDrive(performance.now());
     }
     let frame,elapsed=0,last,departure=null;
-    function finish(){
-      const done=departure.done;
-      departure=null;
-      paint(elapsed,1);
+    // The next screen comes in while the big car is still driving off.
+    function handOver(){
+      if(departure.handed)return;
+      departure.handed=true;
       intro.classList.remove('leaving');
-      done();
+      departure.done();
+    }
+    function finish(){
+      handOver();
+      departure=null;
+      startGuide();
     }
     function tick(time) {
       if(last!==undefined)elapsed+=Math.min(.08,(time-last)/1000);
       last=time;
-      const exit=departure?Math.max(0,(time-departure.start)/1350):0;
+      const exit=departure?Math.max(0,(time-departure.start)/1150):0;
+      if(exit>=.5)handOver();
       if(exit>=1){finish();return}
       paint(elapsed,exit);
       frame=requestAnimationFrame(tick);
     }
     function resume(){
       cancelAnimationFrame(frame);last=undefined;
-      if(document.hidden||!board.hidden)return;
-      if(intro.hidden){startGuide();return}
+      if(document.hidden)return;
+      if(departure?.handed&&!intro.hidden)departure=null; // back on the welcome before the car was gone
+      if(intro.hidden&&!departure){startGuide();return}
       journey=0;
       if(reduced.matches){
         if(departure)finish();
@@ -304,7 +310,6 @@
       intro.classList.add('leaving');
     };
     new MutationObserver(resume).observe(intro,{attributes:true,attributeFilter:['hidden']});
-    new MutationObserver(resume).observe(board,{attributes:true,attributeFilter:['hidden']});
     document.addEventListener('visibilitychange',resume);
     reduced.addEventListener('change',resume);
     resume();
