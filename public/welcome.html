@@ -218,8 +218,12 @@ button:focus-visible{outline-color:#ffec82}
 #dressed{top:5.8cqw;gap:1cqw}
 #dressed header{top:-2.7cqw}
 #dressed h1{font-size:7.5cqw}
-.cats{display:flex;gap:5cqw}
+.cats{display:flex;gap:5cqw;position:relative}
 .cats img{display:block;width:auto;height:28.5cqw}
+/* cats.js draws the dancing cats here, over the still ones, with room to hop. */
+.cats canvas{display:none;position:absolute;left:-3.904cqw;top:-4.945cqw;width:59.658cqw;height:33.966cqw;pointer-events:none}
+.cats.dancing canvas{display:block}
+.cats.dancing img{opacity:0}
 /* The live paint and hunt board (/?tv=CODE#board) in a frame, so music and full screen carry on. */
 #board{position:absolute;inset:0;z-index:5;background:#2464de}
 #board iframe{display:block;width:100%;height:100%;border:0}
@@ -342,4 +346,5 @@ document.addEventListener('keydown',e=>{
 go(Math.max(0,screens.findIndex(([,hash])=>hash&&hash===location.hash)));
 </script>
 <script src="/welcome/music.js"></script>
-<script src="/welcome/ride.js"></script></body></html>
+<script src="/welcome/ride.js"></script>
+<script src="/welcome/cats.js"></script></body></html>
