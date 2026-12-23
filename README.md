@@ -11,6 +11,9 @@ organizer adds everyone's name and sends each person a private link.
   office before the event starts, and write clues for them plus the exact spot (organizers only).
 - **Hunt day** (Wed 23 Dec): clues unlock at 00:00 MYT. Live board of names and "Found it".
   Dinner waits for the last gift.
+- **Late joiners**: after the draw, an organizer adds the name and taps **Give number**. They get
+  the next number, have no Santa task, and organizers write their clues and spot under Gift
+  readiness. A redraw drops them unless they have saved a wishlist.
 - **TV board**: `/?tv=CODE`, a read-only board for a shared screen (names and found only).
 - **Organizer**: add people and copy links, join link, TV link, draw, gift readiness by number.
 

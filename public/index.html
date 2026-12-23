@@ -366,7 +366,7 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
 
   let token = null, D = null; // D = latest snapshot from the server
   let hintsDirty = false, hideDirty = false, busy = false;
-  const ui = { confirmDraw: false, confirmRemove: null, shownGifts: new Set(), shownLinks: new Set(), shownWishes: new Set() };
+  const ui = { confirmDraw: false, confirmRemove: null, shownGifts: new Set(), lateDrafts: new Map(), shownLinks: new Set(), shownWishes: new Set() };
 
   // ---------- token handling ----------
   const store = {
@@ -528,6 +528,12 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     const focusId = document.activeElement && ["clues", "spot"].includes(document.activeElement.id) ? document.activeElement.id : null;
     box.replaceChildren();
     const myHints = (D.me.hints || []).filter(Boolean).length;
+    if (!D.myDraw && myNumber() != null) {
+      box.append(h("div", { class: "card" }, h("div", { class: "empty" },
+        h("h3", {}, "No Santa task for you"),
+        h("p", {}, `You joined after names were drawn, so you don't need to hide a gift. You are #${myNumber()}: look for the gift labelled #${myNumber()} on 23 Dec.`))));
+      return;
+    }
     if (!D.myDraw && D.state.drawnAt && myHints) {
       box.append(h("div", { class: "card" }, h("div", { class: "empty" },
         h("h3", {}, "You're not in the current draw"),
@@ -612,8 +618,8 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
       else if (!started) card.append(h("p", {}, "Your clues unlock on Wed 23 Dec."));
       else {
         card.append(D.myClues && D.myClues.clues
-          ? h("div", { class: "clues" }, h("b", {}, "Your Santa's clues"), D.myClues.clues)
-          : h("div", { class: "clues" }, "Your Santa didn't leave clues. Ask an organizer."));
+          ? h("div", { class: "clues" }, h("b", {}, "Your clues"), D.myClues.clues)
+          : h("div", { class: "clues" }, "No clues yet. Ask an organizer."));
         if (self && self.inDraw) card.append(mark({ found: true }, "I found my gift", "gold wide", st), st);
       }
     }
@@ -643,6 +649,33 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
     if (started && !rulesFolded) { rulesFolded = true; $("#rules").open = false; } // fold once, then leave it to the reader
   }
 
+  /** Organizers' clues and spot form for someone who joined after the draw. */
+  function lateForm(g, key) {
+    const draft = ui.lateDrafts.get(key) || { clues: g.clues || "", spot: g.spot || "" };
+    const field = (name, label, placeholder) => {
+      const id = `late-${name}-${key}`;
+      const el = h("textarea", { id, maxlength: "600", placeholder });
+      el.value = draft[name];
+      el.addEventListener("input", () => { draft[name] = el.value; ui.lateDrafts.set(key, draft); });
+      return h("div", {}, h("label", { for: id }, label), el);
+    };
+    const st = h("span", { class: "status", role: "status" });
+    return h("form", { class: "view", style: "flex-basis:100%", novalidate: true, onsubmit: async (e) => {
+      e.preventDefault();
+      const args = { number: g.number, clues: draft.clues.trim(), spot: draft.spot.trim() };
+      if (!args.clues || !args.spot) return setStatus(st, "Fill in both the clues and the exact spot.", "err");
+      setStatus(st, "Saving…");
+      ui.lateDrafts.delete(key);
+      if (!(await act("saveLateHide", args, st))) {
+        ui.lateDrafts.set(key, draft);
+        if (st.textContent === "Saving…") setStatus(st, "Not saved. Try again.", "err");
+      }
+    } },
+      field("clues", `Clues for #${g.number} (they'll see these)`, "e.g. Where the coffee is strongest, look up high."),
+      field("spot", "Exact spot (only organizers see this)", "e.g. Pantry, top shelf behind the blue box"),
+      h("div", { class: "row" }, h("button", { class: "btn small", type: "submit" }, "Save clues and spot"), st));
+  }
+
   function renderOrganizer() {
     const A = D.admin || {};
     const links = A.links || [];
@@ -665,7 +698,7 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
       jl.append(h("div", { class: "row" },
         h("button", { class: "btn small ghost", type: "button", onclick: () => act("setJoin", { open: true }) }, "Turn on join link"),
         h("span", { class: "status" }, D.state.drawnAt
-          ? "Joining closed when names were drawn. Anyone who joins now needs a redraw."
+          ? "Joining closed when names were drawn. Add latecomers by name above, then tap Give number."
           : "Off. People can only get in with a link from you.")));
     }
 
@@ -687,7 +720,8 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
         p.hintCount > 0
           ? h("button", { class: "chip " + (p.hintCount === 3 ? "ok" : "warn"), type: "button", title: "Show wishes", "aria-expanded": String(ui.shownWishes.has(p.id)), onclick: () => { ui.shownWishes.has(p.id) ? ui.shownWishes.delete(p.id) : ui.shownWishes.add(p.id); render(); } }, `${p.hintCount}/3 wishes ${ui.shownWishes.has(p.id) ? "▴" : "▾"}`)
           : h("span", { class: "chip warn" }, "0/3 wishes"),
-        D.state.drawnAt && p.hintCount > 0 && !p.inDraw ? h("span", { class: "chip warn" }, "Not in draw") : null,
+        D.state.drawnCount && !p.inDraw ? h("span", { class: "chip warn" }, "No number") : null,
+        D.state.drawnCount && !p.inDraw ? h("button", { class: "btn small", type: "button", onclick: () => act("addLate", { id: p.id }, st) }, "Give number") : null,
         acts,
         shown && link.token ? h("div", { class: "linkbox" }, linkFor(link.token)) : null,
         ui.shownWishes.has(p.id) && p.hintCount > 0
@@ -695,7 +729,7 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
           : null);
       if (ui.confirmRemove === p.id) {
         li.append(h("div", { class: "confirm", style: "flex-basis:100%" },
-          h("p", {}, `Remove ${p.name}? Their wishlist and link stop working.` + (p.inDraw ? " They're in the draw, so you'll need to redraw names." : "")),
+          h("p", {}, `Remove ${p.name}? Their wishlist and link stop working.` + (p.inDraw && !link.late ? " They're in the draw, so you'll need to redraw names." : "")),
           h("div", { class: "row" },
             h("button", { class: "btn", type: "button", onclick: async () => { ui.confirmRemove = null; await act("removePerson", { id: p.id }); } }, "Remove"),
             h("button", { class: "btn ghost", type: "button", onclick: () => { ui.confirmRemove = null; render(); } }, "Cancel"))));
@@ -729,12 +763,16 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
 
     // gift readiness, by number. Names, clues and spots appear only if the server sends them (from hunt start).
     $("#hide-intro").textContent = huntStarted()
-      ? "It's hunt day, so names, clues and exact spots are unlocked. They stay covered until you tap Show."
-      : "Each Santa writes clues and the exact spot. Tap Show to see them by gift number. Names unlock here on Wed 23 Dec, and your own gift stays hidden until then.";
-    const hl = $("#hide-list"); hl.replaceChildren();
+      ? "It's hunt day, so names, clues and exact spots are unlocked. They stay covered until you tap Show. Late joiners have no Santa, so organizers write their clues and spot here."
+      : "Each Santa writes clues and the exact spot; organizers do it for late joiners. Tap Show to see them by gift number. Names unlock here on Wed 23 Dec, and your own gift stays hidden until then.";
+    const hl = $("#hide-list");
+    // Keep the cursor in a late joiner's form across background refreshes (the text lives in ui.lateDrafts).
+    const af = hl.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA" ? document.activeElement : null;
+    const caret = af && { id: af.id, from: af.selectionStart, to: af.selectionEnd };
+    hl.replaceChildren();
     const gifts = [...(A.gifts || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
     const readyN = gifts.filter((g) => g.hasClues && g.hasSpot).length;
-    $("#hide-summary").textContent = gifts.length ? `${readyN} of ${gifts.length} Santas ready.` : "Gift readiness shows up here after the draw.";
+    $("#hide-summary").textContent = gifts.length ? `${readyN} of ${gifts.length} gifts ready.` : "Gift readiness shows up here after the draw.";
     for (const g of gifts) {
       const key = String(g.number);
       const hasName = typeof g.receiverName === "string" && g.receiverName;
@@ -748,8 +786,10 @@ body.tv main.wrap{max-width:none;padding:clamp(20px,3vw,56px)}
         hasDetails ? h("button", { class: "btn small ghost", type: "button", onclick: () => { shown ? ui.shownGifts.delete(key) : ui.shownGifts.add(key); render(); } }, shown ? "Cover" : "Show") : null,
         hasDetails && shown ? h("div", { class: "spot" },
           h("b", {}, "Clues: "), g.clues || "None written.", h("br"),
-          h("b", {}, "Exact spot: "), g.spot || "Not given.") : null));
+          h("b", {}, "Exact spot: "), g.spot || "Not given.") : null,
+        g.late && (shown || !g.hasClues || !g.hasSpot || ui.lateDrafts.has(key)) && (hasName || g.number !== D.me.number) ? lateForm(g, key) : null));
     }
+    if (caret) { const el = document.getElementById(caret.id); if (el) { el.focus(); el.setSelectionRange(caret.from, caret.to); } }
 
     // TV link
     const tl = $("#tv-link"); tl.replaceChildren();

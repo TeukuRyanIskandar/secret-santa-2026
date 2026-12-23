@@ -131,7 +131,7 @@ test("full flow: wishlist, draw, numbers, privacy before the hunt", async () => 
   for (const n of everyone) assert.deepEqual(org.links.find((l) => l.id === views[n].me.id).hints, hints3(n));
   assert.deepEqual(org.gifts.map((g) => g.number), range, "sorted by number");
   for (const g of org.gifts) {
-    const keys = g.number === views.Ryan.me.number ? ["hasClues", "hasSpot", "number"] : ["clues", "hasClues", "hasSpot", "number", "spot"];
+    const keys = g.number === views.Ryan.me.number ? ["hasClues", "hasSpot", "late", "number"] : ["clues", "hasClues", "hasSpot", "late", "number", "spot"];
     assert.deepEqual(Object.keys(g).sort(), keys);
   }
   const giftsJson = JSON.stringify(org.gifts);
@@ -139,7 +139,7 @@ test("full flow: wishlist, draw, numbers, privacy before the hunt", async () => 
     assert.ok(!giftsJson.includes(views[n].me.id), "organizer gifts leak an id");
     assert.ok(!giftsJson.includes(n), "organizer gifts leak a name");
   }
-  for (const l of org.links) assert.deepEqual(Object.keys(l).sort(), ["hints", "id", "isAdmin", "token"]);
+  for (const l of org.links) assert.deepEqual(Object.keys(l).sort(), ["hints", "id", "isAdmin", "late", "token"]);
 });
 
 test("hiding, clues unlock on hunt day, organizers see names only from hunt start", async () => {
@@ -164,15 +164,15 @@ test("hiding, clues unlock on hunt day, organizers see names only from hunt star
   let org = await as("Ryan")("me");
   const preHunt = org.admin.gifts.find((g) => g.number === num);
   if (r === "Ryan") {
-    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true }, "organizer's own gift stays hidden");
+    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true, late: false }, "organizer's own gift stays hidden");
     assert.ok(!JSON.stringify(org.admin).includes("printer"));
   } else {
-    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true, clues: "Where paper lives", spot: "Behind the printer" });
+    assert.deepEqual(preHunt, { number: num, hasClues: true, hasSpot: true, late: false, clues: "Where paper lives", spot: "Behind the printer" });
   }
   // A second organizer who is Daniel's receiver must not see their own gift's spot.
   await as("Ryan")("setAdmin", { id: views[r].me.id, isAdmin: true });
   const rView = await as(r)("me");
-  assert.deepEqual(rView.admin.gifts.find((g) => g.number === num), { number: num, hasClues: true, hasSpot: true });
+  assert.deepEqual(rView.admin.gifts.find((g) => g.number === num), { number: num, hasClues: true, hasSpot: true, late: false });
   assert.ok(!JSON.stringify(rView).includes("printer"), "receiver-organizer sees their own gift's spot");
   if (r !== "Ryan") await as("Ryan")("setAdmin", { id: views[r].me.id, isAdmin: false });
   clock.set("2026-12-22T23:59:59+08:00");
@@ -202,7 +202,7 @@ test("hiding, clues unlock on hunt day, organizers see names only from hunt star
   org = await as("Ryan")("me");
   const g = org.admin.gifts.find((x) => x.number === num);
   assert.deepEqual(g, {
-    number: num, hasClues: true, hasSpot: true,
+    number: num, hasClues: true, hasSpot: true, late: false,
     receiverId: views[r].me.id, receiverName: r, clues: "Where paper lives", spot: "Behind the printer",
   });
   assert.equal(org.admin.gifts.length, everyone.length);
@@ -382,4 +382,48 @@ test("join link: people add themselves; closes at the draw; members can't contro
   const drawn = await as("Ryan")("draw");
   assert.equal(drawn.admin.joinCode, null);
   await rejects(join(code2, "Late"), 403);
+});
+
+test("late joiner: next number, no Santa task, organizers write the clues and spot", async () => {
+  const { as, tokens, clock } = await setupTeam();
+  const everyone = Object.keys(tokens);
+  for (const n of everyone) await as(n)("saveHints", { hints: hints3(n) });
+  let org = await as("Ryan")("addPeople", { names: ["Rex", "Chris"] });
+  const idOf = (n) => org.people.find((p) => p.name === n).id;
+  for (const n of ["Rex", "Chris"]) tokens[n] = org.admin.links.find((l) => l.id === idOf(n)).token;
+  await rejects(as("Ryan")("addLate", { id: idOf("Rex") }), 409); // before the draw
+  await as("Ryan")("draw");
+  const before = {};
+  for (const n of everyone) before[n] = await as(n)("me");
+
+  await rejects(as("Daniel")("addLate", { id: idOf("Rex") }), 403);
+  await as("Ryan")("addLate", { id: idOf("Rex") });
+  org = await as("Ryan")("addLate", { id: idOf("Chris") });
+  await rejects(as("Ryan")("addLate", { id: idOf("Rex") }), 409);
+  assert.equal(org.admin.drawBroken, false);
+  for (const n of everyone) {
+    const v = await as(n)("me");
+    assert.equal(v.me.number, before[n].me.number);
+    assert.deepEqual(v.myDraw, before[n].myDraw);
+  }
+
+  const N = everyone.length;
+  await rejects(as("Daniel")("saveLateHide", { number: N + 1, clues: "c", spot: "s" }), 403);
+  await rejects(as("Ryan")("saveLateHide", { number: 1, clues: "c", spot: "s" }), 403); // has a Santa
+  await rejects(as("Ryan")("saveLateHide", { number: N + 1, clues: "c", spot: "" }), 400);
+  await rejects(as("Ryan")("saveLateHide", { number: 99, clues: "c", spot: "s" }), 404);
+  await as("Ryan")("saveLateHide", { number: N + 1, clues: "Look up", spot: "Top shelf" });
+  await rejects(as("Rex")("saveHide", { clues: "c", spot: "s" }), 409);
+
+  let rex = await as("Rex")("me");
+  assert.equal(rex.me.number, N + 1);
+  assert.equal(rex.myDraw, null);
+  assert.equal(rex.myHide, null, "late joiner must not see their own spot");
+  assert.equal(rex.myClues, null);
+  clock.set(HUNT);
+  rex = await as("Rex")("me");
+  assert.deepEqual(rex.myClues, { clues: "Look up" });
+  assert.ok(!JSON.stringify(rex).includes("Top shelf"));
+  assert.equal((await as("Chris")("me")).me.number, N + 2);
+  assert.equal((await as("Rex")("setFound", { found: true })).people.find((p) => p.name === "Rex").rank, 1);
 });
