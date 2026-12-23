@@ -14,13 +14,15 @@ organizer adds everyone's name and sends each person a private link.
 - **Late joiners**: after the draw, an organizer adds the name and taps **Give number**. They get
   the next number, have no Santa task, and organizers write their clues and spot under Gift
   readiness. A redraw drops them unless they have saved a wishlist.
-- **TV board**: `/?tv=CODE`, a read-only board for a shared screen (names and found only).
+- **TV screens**: `/?tv=CODE` opens the welcome screen, then the Paint & Hunt guide, then the
+  read-only hunt board (names and found only). `/?tv=CODE#board` is the board alone.
 - **Organizer**: add people and copy links, join link, TV link, draw, gift readiness by number.
 
 ## How it fits together
 
 ```
-public/index.html   the whole front end (static)
+public/index.html   the app and the hunt board (static)
+public/welcome.html TV welcome and guide screens; shows the board in a frame
 api/rpc.js          Vercel function: POST /api/rpc {token, action, ...}
 lib/core.js         all rules and privacy checks
 lib/store-*.js      Supabase store (production) and in-memory store (dev/tests)

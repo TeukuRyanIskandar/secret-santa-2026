@@ -6,6 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Secret Santa 2026</title>
+<script>
+  // The TV link opens the welcome screens; they show this board in a frame at /?tv=CODE#board.
+  if (new URLSearchParams(location.search).get("tv") && location.hash !== "#board") location.replace("/welcome.html" + location.search);
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='5' rx='1' fill='%23B08835'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23A3313C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -379,7 +383,7 @@ body.tv .card,.tv-frame{--ink:var(--navy);--muted:#4A5F8C;--ok:#1B4FC0;color:var
     </div>
     <div class="card">
       <div><span class="eyebrow">Step 4 · Wed 23 Dec</span><h2>Hunt board on the TV</h2></div>
-      <p class="muted">Open the TV link on the office screen to show who has found their gift. It shows names, found status and finishing order only, no gift numbers. Anyone with the link can see it, so turn it off after the event.</p>
+      <p class="muted">Open the TV link on the office screen. It starts with the welcome and guide screens; <b>Hunt board</b> then shows who has found their gift. It shows names, found status and finishing order only, no gift numbers. Anyone with the link can see it, so turn it off after the event.</p>
       <div id="tv-link" class="view"></div>
     </div>
   </section>

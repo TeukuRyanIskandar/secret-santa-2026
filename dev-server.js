@@ -12,7 +12,7 @@ const core = makeCore(memoryStore(), {
   setupKey: process.env.SETUP_KEY || "dev",
   huntStart: process.env.HUNT_START, // e.g. HUNT_START=2020-01-01 to preview hunt day
 });
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".mp3": "audio/mpeg", ".ttf": "font/ttf" };
 const port = Number(process.env.PORT) || 3000;
 
 createServer(async (req, res) => {
